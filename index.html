@@ -17,6 +17,14 @@
 </script>
 </head>
 <body>
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="loader-in">
+    <span class="loader-brand">CLEAN <em>N</em> EASY</span>
+    <span class="loader-sub">LUXURY DETAIL SHOP — ROSHARON, TEXAS</span>
+    <div class="loader-track"><i id="loaderBar"></i></div>
+  </div>
+  <span class="loader-pct" id="loaderPct">0%</span>
+</div>
 
 <header class="site-head" id="siteHead">
   <a class="brand" href="#top" aria-label="Clean n Easy home">
@@ -26,6 +34,7 @@
     <a href="#top">Home</a>
     <a href="#services">Services</a>
     <a href="#work">Work</a>
+    <a href="#process">Process</a>
     <a href="#packages">Packages</a>
     <a href="#contact">Contact</a>
   </nav>
@@ -86,6 +95,31 @@
       <figure><img src="assets/gallery/g2.jpg" alt="Ceramic coating applied by hand" loading="lazy"></figure>
       <figure><img src="assets/gallery/g3.jpg" alt="Foam wash inside the detail bay" loading="lazy"></figure>
       <figure><img src="assets/gallery/g4.jpg" alt="Hand wash with thick foam" loading="lazy"></figure>
+    </div>
+  </section>
+
+
+  <!-- ============ PROCESS — pinned, image changes as you scroll ============ -->
+  <section class="process" id="process">
+    <div class="proc-head reveal">
+      <span class="proc-eyebrow">HOW A DETAIL FLOWS</span>
+      <h2>FROM DUSTY TO <em>DELIVERY-DAY.</em></h2>
+    </div>
+    <div class="proc-grid">
+      <div class="proc-media">
+        <img class="proc-img is-on" src="assets/img/foam3.jpg" alt="Thick foam bath over the car" loading="lazy">
+        <img class="proc-img" src="assets/img/interior1.jpg" alt="Interior and leather detailing" loading="lazy">
+        <img class="proc-img" src="assets/img/polish1.jpg" alt="Machine polishing the paint" loading="lazy">
+        <img class="proc-img" src="assets/img/ceramic2.jpg" alt="Ceramic coating applied by hand" loading="lazy">
+        <div class="proc-count"><b id="procNum">01</b><span> / 04</span></div>
+      </div>
+      <div class="proc-steps">
+        <article class="proc-step is-active"><span>01</span><div><h3>Foam Bath &amp; Hand Wash</h3><p>Thick foam loosens the road film, then every panel is washed and dried by hand — wheels and tires included.</p></div></article>
+        <article class="proc-step"><span>02</span><div><h3>Interior, Deep Clean</h3><p>Vacuum, vents, leather and trim — the cabin gets the same patience as the paint.</p></div></article>
+        <article class="proc-step"><span>03</span><div><h3>Polish &amp; Paint Correction</h3><p>Swirls and dull patches are machine-polished back until the paint runs like a mirror.</p></div></article>
+        <article class="proc-step"><span>04</span><div><h3>Protection &amp; Final Shine</h3><p>Ceramic coating or spray wax seals it in — then a final walk-around inspection before the keys come back.</p></div></article>
+        <div class="proc-prog"><i id="procProg"></i></div>
+      </div>
     </div>
   </section>
 
@@ -184,6 +218,21 @@
   </section>
 
 
+
+  <!-- ============ WHY CLEAN N EASY ============ -->
+  <section class="why-sec" id="why">
+    <div class="why-head reveal">
+      <span class="proc-eyebrow">WHY CLEAN N EASY</span>
+      <h2>PREMIUM CARE.<br><em>UNMATCHED QUALITY.</em></h2>
+    </div>
+    <div class="why-grid">
+      <article class="why-card reveal"><b>01</b><h3>By hand, start to finish</h3><p>Every car is foam-washed, vacuumed and hand-dried by a person, not a tunnel.</p></article>
+      <article class="why-card reveal"><b>02</b><h3>One flat price</h3><p>$35 for cars, $50 for trucks — the full service, quoted before we start.</p></article>
+      <article class="why-card reveal"><b>03</b><h3>Free spray wax</h3><p>Bring the flyer and your spray wax &amp; shine is on the house.</p></article>
+      <article class="why-card reveal"><b>04</b><h3>Rosharon local</h3><p>Find us on Highway 6, behind Domino's and Allstate — your neighbourhood detail shop.</p></article>
+    </div>
+  </section>
+
   <!-- ============ PACKAGES — three-car showcase ============ -->
   <section class="pack-sec" id="packages">
     <div class="pack-head reveal">
@@ -209,6 +258,22 @@
           <span class="ptag-book">BOOK &#8594;</span>
         </a>
       </div>
+    </div>
+  </section>
+
+
+  <!-- ============ FAQ ============ -->
+  <section class="faq-sec" id="faq">
+    <div class="why-head reveal">
+      <span class="proc-eyebrow">GOOD TO KNOW</span>
+      <h2>QUESTIONS, <em>ANSWERED.</em></h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item"><button class="faq-q" type="button">How much is a full service?<i>+</i></button><div class="faq-a"><p>Cars are $35 and trucks are $50 — foam wash, vacuum, hand dry and spray wax included.</p></div></div>
+      <div class="faq-item"><button class="faq-q" type="button">Is the spray wax really free?<i>+</i></button><div class="faq-a"><p>Yes — bring the flyer and the spray wax &amp; shine is free with your wash.</p></div></div>
+      <div class="faq-item"><button class="faq-q" type="button">What services do you offer?<i>+</i></button><div class="faq-a"><p>Hand wash &amp; detail, paint correction, ceramic coating, interior detailing, tire &amp; wheel cleaning, and spray wax &amp; shine.</p></div></div>
+      <div class="faq-item"><button class="faq-q" type="button">Where is the shop?<i>+</i></button><div class="faq-a"><p>15098 Highway 6, Rosharon, TX 77583 — right behind Domino's and Allstate.</p></div></div>
+      <div class="faq-item"><button class="faq-q" type="button">How do I book?<i>+</i></button><div class="faq-a"><p>Message us on WhatsApp at +1 713 302 4558, pick your time, and drop the car off — we handle the rest.</p></div></div>
     </div>
   </section>
 

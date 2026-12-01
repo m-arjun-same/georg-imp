@@ -108,3 +108,71 @@ new IntersectionObserver((en, ob) => {
 }, { threshold: 0.35 }).observe(caPanel);
 
 addEventListener('load', () => ScrollTrigger.refresh());
+
+/* ============ LOADER — brand counter, curtain lift ============ */
+lenis.stop();
+(() => {
+  const loader = document.getElementById('loader');
+  const pct = document.getElementById('loaderPct');
+  const bar = document.getElementById('loaderBar');
+  const o = { p: 0 };
+  const done = () => {
+    gsap.to(loader, { yPercent: -100, duration: 0.9, ease: 'power4.inOut', delay: 0.15,
+      onComplete: () => { loader.style.display = 'none'; lenis.start(); ScrollTrigger.refresh(); } });
+  };
+  gsap.to(o, { p: 100, duration: 1.25, ease: 'power2.inOut',
+    onUpdate: () => { pct.textContent = Math.round(o.p) + '%'; bar.style.width = o.p + '%'; },
+    onComplete: done });
+  loader.addEventListener('click', () => { gsap.killTweensOf(o); done(); });
+})();
+
+/* ============ PROCESS — pinned, image changes with scroll ============ */
+(() => {
+  const imgs = [...document.querySelectorAll('.proc-img')];
+  const steps = [...document.querySelectorAll('.proc-step')];
+  const num = document.getElementById('procNum');
+  const prog = document.getElementById('procProg');
+  let cur = -1;
+  function setStep(i, p) {
+    if (p != null) prog.style.height = p * 100 + '%';
+    if (i === cur) return;
+    cur = i;
+    imgs.forEach((im, k) => im.classList.toggle('is-on', k === i));
+    steps.forEach((st, k) => st.classList.toggle('is-active', k === i));
+    num.textContent = '0' + (i + 1);
+  }
+  const mm = gsap.matchMedia();
+  mm.add('(min-width: 900px)', () => {
+    ScrollTrigger.create({
+      trigger: '.process', start: 'top top', end: '+=240%', pin: true, scrub: 0.4, anticipatePin: 1,
+      onUpdate: self => setStep(Math.min(3, Math.floor(self.progress * 4)), self.progress)
+    });
+  });
+  mm.add('(max-width: 899px)', () => {
+    steps.forEach((st, i) => ScrollTrigger.create({
+      trigger: st, start: 'top 62%', end: 'bottom 40%',
+      onToggle: self => { if (self.isActive) setStep(i, (i + 1) / 4); }
+    }));
+  });
+})();
+
+/* services photos drift inside their cards */
+gsap.utils.toArray('.svc-card img').forEach(img => {
+  gsap.fromTo(img, { yPercent: -5 }, { yPercent: 5, ease: 'none',
+    scrollTrigger: { trigger: img.closest('.svc-card'), start: 'top bottom', end: 'bottom top', scrub: 0.6 } });
+});
+
+/* FAQ accordion */
+document.querySelectorAll('.faq-item').forEach(item => {
+  const q = item.querySelector('.faq-q'), a = item.querySelector('.faq-a');
+  q.addEventListener('click', () => {
+    const open = item.classList.toggle('open');
+    a.style.maxHeight = open ? a.scrollHeight + 'px' : '0px';
+  });
+});
+
+/* CTA headline sweeps in against the scroll */
+gsap.fromTo('.cta-sec h2', { xPercent: -4, opacity: 0.3 }, {
+  xPercent: 0, opacity: 1, ease: 'none',
+  scrollTrigger: { trigger: '.cta-sec', start: 'top bottom', end: 'top 30%', scrub: 0.6 }
+});
