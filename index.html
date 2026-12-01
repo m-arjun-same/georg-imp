@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clean n Easy Luxury Detail Shop — Hand Wash, Paint Correction & Ceramic Coating in Rosharon, TX</title>
+<meta name="description" content="Clean n Easy Luxury Detail Shop in Rosharon, Texas. Hand wash & detail, paint correction, ceramic coating, interior detailing. Full service cars $35, trucks $50. Drive Clean. Ride Easy.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">
+{ "imports": {
+  "three": "./assets/three/three.module.js",
+  "three/addons/": "./assets/three/addons/"
+} }
+</script>
+</head>
+<body>
+
+<header class="site-head" id="siteHead">
+  <a class="brand" href="#top" aria-label="Clean n Easy home">
+    <span class="brand-mark">✳</span><span class="brand-name">CLEAN&nbsp;N&nbsp;EASY</span>
+  </a>
+  <nav class="site-nav">
+    <a href="#top">Home</a>
+    <a href="#services">Services</a>
+    <a href="#work">Work</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <a class="head-cta" href="https://wa.me/17133024558" target="_blank" rel="noopener">Book Your Detail</a>
+  <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+</header>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#top">Home</a><a href="#services">Services</a><a href="#work">Work</a><a href="#contact">Contact</a>
+  <a class="mm-cta" href="https://wa.me/17133024558" target="_blank" rel="noopener">Book Your Detail</a>
+</div>
+
+<main id="top">
+
+  <!-- ============ HERO — BREEZY reference ============ -->
+  <section class="hero" id="hero">
+    <h1 class="hero-word hero-word--top">LUXURY</h1>
+    <div class="hero-stage" id="heroStage">
+      <canvas id="heroCanvas"></canvas>
+      <p class="hero-side hero-side--left"><span>PROTECT</span>YOUR VEHICLE FROM<br>DAILY RISK.</p>
+      <p class="hero-side hero-side--right">HAND WASH &<br>CERAMIC COATING</p>
+      <button class="hero-arrow hero-arrow--prev" id="heroPrev" aria-label="Previous car">‹</button>
+      <button class="hero-arrow hero-arrow--next" id="heroNext" aria-label="Next car">›</button>
+    </div>
+    <h2 class="hero-word hero-word--bottom">CAR WASH</h2>
+    <div class="hero-meta">
+      <div class="hero-car-name"><b id="carName">McLaren Senna</b><span id="carTag">CERAMIC COATING — DEEP GLOSS</span></div>
+      <div class="hero-dots" id="heroDots"></div>
+    </div>
+    <div class="hero-strip">
+      <div class="strip-cell">
+        <span class="strip-label">FULL<br>SERVICE</span>
+        <span class="strip-price">$35</span>
+        <span class="strip-for">CARS</span>
+        <span class="strip-items">FOAM WASH · VACUUM<br>HAND DRY · SPRAY WAX</span>
+      </div>
+      <div class="strip-cell">
+        <span class="strip-label">FULL<br>SERVICE</span>
+        <span class="strip-price">$50</span>
+        <span class="strip-for">TRUCKS</span>
+        <span class="strip-items">FOAM WASH · VACUUM<br>FREE SPRAY WAX WITH FLYER</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ MARQUEE ============ -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track" id="marqueeTrack"></div>
+  </div>
+
+  <!-- ============ GALLERY — reference ============ -->
+  <section class="gallery" id="work">
+    <div class="gal-head reveal">
+      <h2>HAVE A LOOK AT<br>OUR CAR WASHES</h2>
+      <p>Explore a variety of snapshots showcasing our hand wash, detailing and ceramic services.</p>
+    </div>
+    <div class="gal-row">
+      <figure><img src="assets/gallery/g1.jpg" alt="Porsche covered in wash foam" loading="lazy"></figure>
+      <figure><img src="assets/gallery/g2.jpg" alt="Ceramic coating applied by hand" loading="lazy"></figure>
+      <figure><img src="assets/gallery/g3.jpg" alt="Foam wash inside the detail bay" loading="lazy"></figure>
+      <figure><img src="assets/gallery/g4.jpg" alt="Hand wash with thick foam" loading="lazy"></figure>
+    </div>
+  </section>
+
+  <!-- ============ SCAN — GT3 reference ============ -->
+  <section class="scan-sec">
+    <div class="scan-panel reveal-scale">
+      <div class="scan-left">
+        <div class="scan-eyebrow">CLEAN N EASY — LIVE DETAIL SCAN</div>
+        <h2 class="scan-h">
+          <span class="line"><span>The Art of <em>Shine</em></span></span>
+          <span class="line"><span>/// <span class="scan-pill"><i></i></span> Personalized</span></span>
+          <span class="line"><span>Nissan <b>GT-R R35</b></span></span>
+        </h2>
+        <p class="scan-p">Our scan reads every panel, wheel and stitch — then tells you exactly which washes and treatments your car needs. Nothing more, nothing less.</p>
+        <div class="scan-chips">
+          <span class="scan-chip">Cars · Full Service&nbsp;<b>$35</b></span>
+          <span class="scan-chip">Trucks · Full Service&nbsp;<b>$50</b></span>
+          <a class="scan-chip buy" href="https://wa.me/17133024558" target="_blank" rel="noopener">Book Your Detail</a>
+        </div>
+        <div class="scan-note">PREMIUM CARE · UNMATCHED QUALITY · ROSHARON, TX</div>
+      </div>
+      <div class="scan-right">
+        <div class="scan-stage" id="scanStage">
+          <canvas id="scanCanvas"></canvas>
+          <div class="scan-bar" id="scanBar"></div>
+          <div class="scan-glass">
+            <div class="scan-glass-t">Scanning the car</div>
+            <div class="scan-glass-s"><span id="scanStatus">In progress…</span><b id="scanPct">0%</b></div>
+            <div class="scan-meter"><i id="scanMeter"></i></div>
+          </div>
+        </div>
+        <ul class="scan-results" id="scanResults"></ul>
+        <div class="scan-final" id="scanFinal"><span><b>Scan complete.</b> This car needs 5 treatments — its detail plan is ready.</span><a href="https://wa.me/17133024558" target="_blank" rel="noopener">Book on WhatsApp</a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ BEFORE / AFTER — Biscuit reference ============ -->
+  <section class="ba-sec">
+    <div class="ba-head reveal">
+      <h2>BEFORE THE WASH.<br>AFTER THE DETAIL.</h2>
+      <p>Drag the handle and watch one of our details do its work — same car, same light, nothing hidden.</p>
+    </div>
+    <div class="ba-card reveal-scale" id="baCard">
+      <img class="ba-img" src="assets/work/after.jpg" alt="Car after a Clean n Easy detail — deep gloss black paint" draggable="false">
+      <div class="ba-before" id="baBefore"><img class="ba-img" src="assets/work/before.jpg" alt="The same car before washing — dull and dusty" draggable="false"></div>
+      <span class="ba-tag ba-tag--after">AFTER</span>
+      <span class="ba-tag ba-tag--before">BEFORE</span>
+      <div class="ba-divider" id="baDivider"><span class="ba-handle">⇄</span></div>
+    </div>
+  </section>
+
+  <!-- ============ SERVICES ============ -->
+  <section class="services" id="services">
+    <div class="svc-head reveal">
+      <h2>EVERY SERVICE.<br><em>ONE STANDARD.</em></h2>
+      <p>Premium care, unmatched quality — every car is treated like our own and checked panel by panel before it leaves the bay.</p>
+    </div>
+    <div class="svc-grid">
+      <article class="svc-card reveal"><img src="assets/img/foam1.jpg" alt="Hand wash with foam" loading="lazy"><div><h3>Hand Wash &amp; Detail</h3><p>Foam wash, vacuum and hand dry — the full service, done by hand.</p></div></article>
+      <article class="svc-card reveal"><img src="assets/img/polish1.jpg" alt="Machine polishing paint" loading="lazy"><div><h3>Paint Correction</h3><p>Swirls and dull paint polished back to a mirror finish.</p></div></article>
+      <article class="svc-card reveal"><img src="assets/img/ceramic2.jpg" alt="Ceramic coating application" loading="lazy"><div><h3>Ceramic Coating</h3><p>Long-lasting protection and a deep, wet gloss.</p></div></article>
+      <article class="svc-card reveal"><img src="assets/img/interior1.jpg" alt="Leather interior detailing" loading="lazy"><div><h3>Interior Detailing</h3><p>Leather, stitching and trim cleaned and conditioned.</p></div></article>
+      <article class="svc-card reveal"><img src="assets/img/wheel1.jpg" alt="Wheel and tire cleaning" loading="lazy"><div><h3>Tire &amp; Wheel Cleaning</h3><p>Brake dust and road grime stripped from every spoke.</p></div></article>
+      <article class="svc-card reveal"><img src="assets/img/foam3.jpg" alt="Spray wax shine finish" loading="lazy"><div><h3>Spray Wax &amp; Shine</h3><p>The finishing glow — free spray wax when you bring the flyer.</p></div></article>
+    </div>
+  </section>
+
+  <!-- ============ PACKAGES / CTA ============ -->
+  <section class="cta-sec">
+    <h2 class="reveal">DRIVE CLEAN.<br><em>RIDE EASY.</em></h2>
+    <div class="cta-cards">
+      <div class="cta-card reveal"><span class="cta-for">CARS</span><span class="cta-price">$35</span><span class="cta-name">FULL SERVICE</span><p>Foam wash · vacuum · hand dry · spray wax</p></div>
+      <div class="cta-card reveal"><span class="cta-for">TRUCKS</span><span class="cta-price">$50</span><span class="cta-name">FULL SERVICE</span><p>Foam wash · vacuum · hand dry · free spray wax with flyer</p></div>
+    </div>
+    <p class="cta-work reveal">Recent work — a white Porsche Macan, finished at the shop on 23 November.</p>
+    <a class="cta-btn reveal" href="https://wa.me/17133024558" target="_blank" rel="noopener">BOOK YOUR DETAIL ON WHATSAPP</a>
+  </section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="site-foot" id="contact">
+  <div class="foot-grid">
+    <div class="foot-brand">
+      <span class="brand-mark">✳</span><span class="brand-name">CLEAN&nbsp;N&nbsp;EASY</span>
+      <p>Luxury Detail Shop — premium care, unmatched quality.<br>Detail like a pro.</p>
+    </div>
+    <div class="foot-col">
+      <h4>VISIT</h4>
+      <p>15098 Highway 6<br>Rosharon, TX 77583<br><small>Behind Domino's and Allstate</small></p>
+    </div>
+    <div class="foot-col">
+      <h4>BOOK</h4>
+      <p><a href="https://wa.me/17133024558" target="_blank" rel="noopener">WhatsApp · +1 713 302 4558</a><br>
+      <a href="https://www.instagram.com/cleaneasy00" target="_blank" rel="noopener">Instagram · @cleaneasy00</a></p>
+    </div>
+    <div class="foot-col">
+      <h4>EXPLORE</h4>
+      <p><a href="#services">Services</a><br><a href="#work">Our Work</a><br><a href="#top">Back to top</a></p>
+    </div>
+  </div>
+  <div class="foot-base">© 2026 Clean n Easy Luxury Detail Shop · Rosharon, Texas · Drive Clean. Ride Easy.</div>
+</footer>
+
+<script src="js/gsap.min.js"></script>
+<script src="js/ScrollTrigger.min.js"></script>
+<script src="js/main.js"></script>
+<script type="module" src="js/hero3d.js"></script>
+<script type="module" src="js/scan3d.js"></script>
+</body>
+</html>
