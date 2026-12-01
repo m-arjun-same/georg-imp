@@ -4,7 +4,7 @@ gsap.registerPlugin(ScrollTrigger);
 gsap.ticker.lagSmoothing(0); /* scan/animations track wall-clock even if frames are scarce */
 
 /* Lenis smooth scrolling, driven by GSAP's ticker */
-const lenis = new Lenis({ lerp: 0.09, smoothWheel: true });
+const lenis = new Lenis({ duration: 1.15, easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)), smoothWheel: true });
 lenis.on('scroll', ScrollTrigger.update);
 gsap.ticker.add(t => lenis.raf(t * 1000));
 document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', e => {

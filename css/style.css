@@ -12,7 +12,7 @@ a{color:inherit}
 
 /* ---------- header ---------- */
 .site-head{position:fixed;inset:0 0 auto 0;z-index:60;display:flex;align-items:center;gap:34px;padding:16px 4vw;transition:background .35s,box-shadow .35s}
-.site-head.scrolled{background:rgba(255,255,255,.88);backdrop-filter:blur(12px);box-shadow:0 1px 0 rgba(20,22,26,.08)}
+.site-head.scrolled{background:rgba(255,255,255,.94);backdrop-filter:blur(6px);box-shadow:0 1px 0 rgba(20,22,26,.08)}
 .brand{display:flex;align-items:center;gap:9px;text-decoration:none;font-family:var(--disp);font-weight:900;letter-spacing:.02em;font-size:17px}
 .brand-mark{color:var(--lux);font-size:19px}
 .site-nav{display:flex;gap:30px;margin-left:auto}
@@ -97,7 +97,7 @@ a{color:inherit}
 .scan-stage{position:relative;flex:1;min-height:250px;border-radius:18px;background:radial-gradient(90% 100% at 50% 100%,#1D1E26 0%,#101116 70%);overflow:hidden}
 .scan-stage canvas{width:100%;height:100%;display:block}
 .scan-bar{position:absolute;top:0;bottom:0;width:74px;left:-90px;background:linear-gradient(90deg,transparent,rgba(191,3,47,.16) 55%,rgba(255,80,60,.4));border-right:2px solid rgba(255,90,60,.95);filter:drop-shadow(0 0 12px rgba(255,60,40,.8));opacity:0;pointer-events:none}
-.scan-glass{position:absolute;top:16px;right:16px;width:212px;padding:14px 16px;border-radius:16px;background:rgba(16,17,22,.55);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.scan-glass{position:absolute;top:16px;right:16px;width:212px;padding:14px 16px;border-radius:16px;background:rgba(16,17,22,.7);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 .scan-glass-t{font-family:var(--disp);font-size:15px;font-weight:700;color:#fff}
 .scan-glass-s{margin-top:3px;font-size:11.5px;color:rgba(242,241,237,.65);display:flex;justify-content:space-between}
 .scan-glass-s b{color:#FF5A2F}
@@ -396,3 +396,5 @@ a{color:inherit}
 @media (max-width:560px){ .why-grid{grid-template-columns:1fr} }
 
 .svc-card img{scale:1.12}
+
+.gal-row figure img,.svc-card img{will-change:transform}
