@@ -4,7 +4,7 @@ gsap.registerPlugin(ScrollTrigger);
 gsap.ticker.lagSmoothing(0); /* scan/animations track wall-clock even if frames are scarce */
 
 /* Lenis smooth scrolling, driven by GSAP's ticker */
-const lenis = new Lenis({ duration: 1.15, easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)), smoothWheel: true });
+const lenis = new Lenis({ duration: 0.85, easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)), smoothWheel: true });
 lenis.on('scroll', ScrollTrigger.update);
 gsap.ticker.add(t => lenis.raf(t * 1000));
 document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
@@ -49,13 +49,13 @@ gsap.utils.toArray('.gal-row figure').forEach((el, i) => {
 gsap.utils.toArray('.gal-row figure img').forEach(img => {
   gsap.fromTo(img, { yPercent: -4.5 }, {
     yPercent: 4.5, ease: 'none',
-    scrollTrigger: { trigger: img.closest('figure'), start: 'top bottom', end: 'bottom top', scrub: 0.6 }
+    scrollTrigger: { trigger: img.closest('figure'), start: 'top bottom', end: 'bottom top', scrub: 0.35 }
   });
 });
 
 /* ============ HERO — pinned scroll transformation ============ */
 gsap.timeline({
-  scrollTrigger: { trigger: '.hero', start: 'top top', end: '+=110%', scrub: 0.6, pin: true, anticipatePin: 1 }
+  scrollTrigger: { trigger: '.hero', start: 'top top', end: '+=75%', scrub: 0.3, pin: true, anticipatePin: 1 }
 })
   .to('.hero-word--top', { yPercent: -38, opacity: 0.2, ease: 'none' }, 0)
   .to('.hero-word--bottom', { yPercent: 38, opacity: 0.2, ease: 'none' }, 0)
@@ -73,11 +73,11 @@ new IntersectionObserver((en, ob) => {
 /* Carithom panel: the giant word drifts against the scroll */
 gsap.fromTo('.ca-word', { xPercent: -1.8 }, {
   xPercent: 1.8, ease: 'none',
-  scrollTrigger: { trigger: '.ba-sec', start: 'top bottom', end: 'bottom top', scrub: 0.7 }
+  scrollTrigger: { trigger: '.ba-sec', start: 'top bottom', end: 'bottom top', scrub: 0.4 }
 });
 gsap.fromTo('.ca-car', { scale: 0.965 }, {
   scale: 1.02, ease: 'none',
-  scrollTrigger: { trigger: '.ba-sec', start: 'top bottom', end: 'bottom top', scrub: 0.7 }
+  scrollTrigger: { trigger: '.ba-sec', start: 'top bottom', end: 'bottom top', scrub: 0.4 }
 });
 
 /* ============ before / after — Carithom split drag ============ */
@@ -146,7 +146,7 @@ window.__siteLoaded = new Promise(res => { window.__resolveSiteLoaded = res; });
   const mm = gsap.matchMedia();
   mm.add('(min-width: 900px)', () => {
     ScrollTrigger.create({
-      trigger: '.process', start: 'top top', end: '+=240%', pin: true, scrub: 0.4, anticipatePin: 1,
+      trigger: '.process', start: 'top top', end: '+=170%', pin: true, scrub: 0.3, anticipatePin: 1,
       onUpdate: self => setStep(Math.min(3, Math.floor(self.progress * 4)), self.progress)
     });
   });
@@ -161,7 +161,7 @@ window.__siteLoaded = new Promise(res => { window.__resolveSiteLoaded = res; });
 /* services photos drift inside their cards */
 gsap.utils.toArray('.svc-card img').forEach(img => {
   gsap.fromTo(img, { yPercent: -5 }, { yPercent: 5, ease: 'none',
-    scrollTrigger: { trigger: img.closest('.svc-card'), start: 'top bottom', end: 'bottom top', scrub: 0.6 } });
+    scrollTrigger: { trigger: img.closest('.svc-card'), start: 'top bottom', end: 'bottom top', scrub: 0.35 } });
 });
 
 /* FAQ accordion */
@@ -176,5 +176,5 @@ document.querySelectorAll('.faq-item').forEach(item => {
 /* CTA headline sweeps in against the scroll */
 gsap.fromTo('.cta-sec h2', { xPercent: -4, opacity: 0.3 }, {
   xPercent: 0, opacity: 1, ease: 'none',
-  scrollTrigger: { trigger: '.cta-sec', start: 'top bottom', end: 'top 30%', scrub: 0.6 }
+  scrollTrigger: { trigger: '.cta-sec', start: 'top bottom', end: 'top 30%', scrub: 0.4 }
 });
