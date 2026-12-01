@@ -398,3 +398,6 @@ a{color:inherit}
 .svc-card img{scale:1.12}
 
 .gal-row figure img,.svc-card img{will-change:transform}
+
+/* scan panel: distribute the left column like the reference — gap above the price pills, badges at the base */
+.scan-left .scan-chips:not(.scan-chips2){margin-top:auto}
