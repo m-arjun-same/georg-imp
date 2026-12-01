@@ -27,7 +27,7 @@ document.getElementById('heroPrev').addEventListener('click', () => goTo((idx - 
 document.getElementById('heroNext').addEventListener('click', () => goTo((idx + 1) % CARS.length));
 
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
-renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setPixelRatio(Math.min(devicePixelRatio, 1.75));
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.26;
 const scene = new THREE.Scene();
@@ -106,9 +106,16 @@ async function loadCar(i) {
 }
 const first = await loadCar(0);
 first.visible = true;
+/* warm-up: compile shaders + upload textures while the site loader still
+   covers the screen, so the drive-in never stutters on first frames */
+renderer.compile(scene, camera);
+renderer.render(scene, camera);
 first.position.x = 13;
+/* start the drive-in as the loader curtain lifts, not before */
+if (window.__siteLoaded) await Promise.race([window.__siteLoaded, new Promise(r => setTimeout(r, 1600))]);
 anim = { obj: first, from: 13, to: 0, t: 0, dur: 2.3, spin: 0.5 };
-CARS.forEach((_, i) => { if (i) setTimeout(() => loadCar(i), 2600 * i); });
+/* the other cars load only after the intro is over — parsing them mid-drive-in caused the lag */
+CARS.forEach((_, i) => { if (i) setTimeout(() => loadCar(i), 3400 + 2600 * i); });
 
 function goTo(i) {
   if (i === idx) return;
@@ -147,7 +154,7 @@ const easeIn = t => t * t * t;
 const clock = new THREE.Clock();
 renderer.setAnimationLoop(() => {
   if (!visible) return;
-  const dt = Math.min(clock.getDelta(), 0.12);
+  const dt = Math.min(clock.getDelta(), 0.05);
   if (anim && anim.obj) {           /* drive-in */
     anim.t += dt / anim.dur;
     const e = easeOut(Math.min(anim.t, 1));

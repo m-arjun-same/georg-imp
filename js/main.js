@@ -111,12 +111,14 @@ addEventListener('load', () => ScrollTrigger.refresh());
 
 /* ============ LOADER — brand counter, curtain lift ============ */
 lenis.stop();
+window.__siteLoaded = new Promise(res => { window.__resolveSiteLoaded = res; });
 (() => {
   const loader = document.getElementById('loader');
   const pct = document.getElementById('loaderPct');
   const bar = document.getElementById('loaderBar');
   const o = { p: 0 };
   const done = () => {
+    if (window.__resolveSiteLoaded) window.__resolveSiteLoaded();
     gsap.to(loader, { yPercent: -100, duration: 0.9, ease: 'power4.inOut', delay: 0.15,
       onComplete: () => { loader.style.display = 'none'; lenis.start(); ScrollTrigger.refresh(); } });
   };
