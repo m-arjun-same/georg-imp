@@ -98,26 +98,29 @@ setInterval(() => { /* fallback if IO is shy */
   if (!vis && scanInView) scanLeave();
 }, 700);
 
-/* ============ before / after slider ============ */
-const baCard = document.getElementById('baCard');
-let baPos = 62, baDrag = false;
-function baSet(p) {
-  baPos = Math.min(97, Math.max(3, p));
-  baCard.style.setProperty('--pos', baPos + '%');
+/* ============ before / after — Carithom split drag ============ */
+const caPanel = document.getElementById('caPanel');
+let caPos = 58, caDrag = false;
+function caSet(p) {
+  caPos = Math.min(94, Math.max(6, p));
+  caPanel.style.setProperty('--pos', caPos + '%');
 }
-function baFromEvent(e) {
-  const r = baCard.getBoundingClientRect();
-  baSet((e.clientX - r.left) / r.width * 100);
+function caFromEvent(e) {
+  const r = caPanel.getBoundingClientRect();
+  caSet((e.clientX - r.left) / r.width * 100);
 }
-baCard.addEventListener('pointerdown', e => { baDrag = true; baCard.setPointerCapture(e.pointerId); baFromEvent(e); });
-baCard.addEventListener('pointermove', e => { if (baDrag) baFromEvent(e); });
-addEventListener('pointerup', () => baDrag = false);
+caPanel.addEventListener('pointerdown', e => {
+  if (e.target.closest('a')) return;
+  caDrag = true; caPanel.setPointerCapture(e.pointerId); caFromEvent(e);
+});
+caPanel.addEventListener('pointermove', e => { if (caDrag) caFromEvent(e); });
+addEventListener('pointerup', () => caDrag = false);
 new IntersectionObserver((en, ob) => {
   if (!en[0].isIntersecting) return;
   ob.disconnect();
-  const o = { p: 88 };
+  const o = { p: 88 }; caSet(88);
   gsap.to(o, {
-    p: 62, duration: 1.8, ease: 'power3.inOut', delay: 0.3,
-    onUpdate: () => { if (!baDrag) baSet(o.p); }
+    p: 58, duration: 1.7, ease: 'power3.inOut', delay: 0.3,
+    onUpdate: () => { if (!caDrag) caSet(o.p); }
   });
-}, { threshold: 0.35 }).observe(baCard);
+}, { threshold: 0.35 }).observe(caPanel);

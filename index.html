@@ -88,52 +88,87 @@
     </div>
   </section>
 
-  <!-- ============ SCAN — GT3 reference ============ -->
+  <!-- ============ SCAN — GT3 RS reference, exact ============ -->
   <section class="scan-sec">
     <div class="scan-panel reveal-scale">
+      <div class="scan-line"></div>
       <div class="scan-left">
-        <div class="scan-eyebrow">CLEAN N EASY — LIVE DETAIL SCAN</div>
         <h2 class="scan-h">
           <span class="line"><span>The Art of <em>Shine</em></span></span>
           <span class="line"><span>/// <span class="scan-pill"><i></i></span> Personalized</span></span>
           <span class="line"><span>Nissan <b>GT-R R35</b></span></span>
         </h2>
-        <p class="scan-p">Our scan reads every panel, wheel and stitch — then tells you exactly which washes and treatments your car needs. Nothing more, nothing less.</p>
+        <p class="scan-p">Our expert detailers meticulously fine-tune every aspect of your car ——— unlocking its full shine potential on the road.</p>
         <div class="scan-chips">
           <span class="scan-chip">Cars · Full Service&nbsp;<b>$35</b></span>
           <span class="scan-chip">Trucks · Full Service&nbsp;<b>$50</b></span>
-          <a class="scan-chip buy" href="https://wa.me/17133024558" target="_blank" rel="noopener">Book Your Detail</a>
+          <a class="scan-chip buy" href="https://wa.me/17133024558" target="_blank" rel="noopener">Book</a>
         </div>
-        <div class="scan-note">PREMIUM CARE · UNMATCHED QUALITY · ROSHARON, TX</div>
+        <div class="scan-chips scan-chips2">
+          <span class="scan-chip">✦ Free Spray Wax — with the flyer</span>
+        </div>
+        <div class="scan-badges">
+          <span class="badge badge-a">★</span>
+          <span class="badge badge-b">✦</span>
+          <p>We pride ourselves on crafting head-turning finishes that blend pro-grade products with unparalleled craftsmanship — right here in Rosharon, Texas.</p>
+        </div>
       </div>
       <div class="scan-right">
         <div class="scan-stage" id="scanStage">
           <canvas id="scanCanvas"></canvas>
           <div class="scan-bar" id="scanBar"></div>
+          <div class="scan-ghost"></div>
           <div class="scan-glass">
             <div class="scan-glass-t">Scanning the car</div>
             <div class="scan-glass-s"><span id="scanStatus">In progress…</span><b id="scanPct">0%</b></div>
             <div class="scan-meter"><i id="scanMeter"></i></div>
+            <ul class="scan-results" id="scanResults"></ul>
+            <div class="scan-final" id="scanFinal"><span><b>Scan complete.</b> This car needs 5 treatments — its detail plan is ready.</span><a href="https://wa.me/17133024558" target="_blank" rel="noopener">Book on WhatsApp</a></div>
           </div>
         </div>
-        <ul class="scan-results" id="scanResults"></ul>
-        <div class="scan-final" id="scanFinal"><span><b>Scan complete.</b> This car needs 5 treatments — its detail plan is ready.</span><a href="https://wa.me/17133024558" target="_blank" rel="noopener">Book on WhatsApp</a></div>
+      </div>
+      <div class="scan-rail">
+        <span class="rail-btn"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></span>
+        <span class="rail-btn"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg></span>
+        <span class="rail-btn"><svg viewBox="0 0 24 24"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 20h14"/></svg></span>
+        <span class="rail-scroll">SCROLL</span>
       </div>
     </div>
   </section>
 
-  <!-- ============ BEFORE / AFTER — Biscuit reference ============ -->
+  <!-- ============ BEFORE / AFTER — Carithom reference, exact ============ -->
   <section class="ba-sec">
-    <div class="ba-head reveal">
-      <h2>BEFORE THE WASH.<br>AFTER THE DETAIL.</h2>
-      <p>Drag the handle and watch one of our details do its work — same car, same light, nothing hidden.</p>
-    </div>
-    <div class="ba-card reveal-scale" id="baCard">
-      <img class="ba-img" src="assets/work/after.jpg" alt="Car after a Clean n Easy detail — deep gloss black paint" draggable="false">
-      <div class="ba-before" id="baBefore"><img class="ba-img" src="assets/work/before.jpg" alt="The same car before washing — dull and dusty" draggable="false"></div>
-      <span class="ba-tag ba-tag--after">AFTER</span>
-      <span class="ba-tag ba-tag--before">BEFORE</span>
-      <div class="ba-divider" id="baDivider"><span class="ba-handle">⇄</span></div>
+    <div class="ca-panel reveal-scale" id="caPanel" style="--pos:58%">
+      <div class="ca-bg-after"></div>
+      <div class="ca-top">
+        <span class="ca-logo">Clean n Easy.</span>
+        <nav class="ca-nav"><a href="#top">Home</a><a href="#services">Services</a><a href="#work">Work</a><a href="#contact">Contact</a></nav>
+        <span class="ca-burger"><i></i><i></i><i></i></span>
+      </div>
+      <h2 class="ca-word">CLEAN N EASY</h2>
+      <span class="ca-lab ca-lab--after">AFTER</span>
+      <span class="ca-lab ca-lab--before">BEFORE</span>
+      <div class="ca-shadow"></div>
+      <div class="ca-car ca-car--before"><img id="caBeforeImg" src="assets/work/before.jpg" alt="Nissan GT-R before the detail — dull and tired" draggable="false"></div>
+      <div class="ca-car ca-car--after"><img id="caAfterImg" src="assets/work/after.jpg" alt="Nissan GT-R after the Clean n Easy detail — full gloss" draggable="false"></div>
+      <svg class="ca-arc" viewBox="0 0 1200 130" preserveAspectRatio="none" aria-hidden="true"><path d="M15,12 Q600,168 1185,12"/></svg>
+      <div class="ca-line"></div>
+      <button class="ca-pill" id="caPill" type="button">$35 · CARS &#9656;</button>
+      <div class="ca-fields">
+        <div class="ca-f"><span>Cars · Full Service</span><b>$35</b></div>
+        <div class="ca-f"><span>Trucks · Full Service</span><b>$50</b></div>
+        <div class="ca-f"><span>Spray Wax · with the flyer</span><b>FREE</b></div>
+        <div class="ca-f"><span>Ceramic Coating</span><b>Ask on WhatsApp</b></div>
+      </div>
+      <div class="ca-side">
+        <span class="ca-drag">DRAG <i>&#8592;</i><i>&#8594;</i></span>
+        <div class="ca-socials">
+          <a href="https://www.instagram.com/cleaneasy00" target="_blank" rel="noopener" aria-label="Clean n Easy on Instagram"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle class="dotf" cx="17.2" cy="6.8" r="1.1"/></svg></a>
+          <a href="https://wa.me/17133024558" target="_blank" rel="noopener" aria-label="Book on WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 3C6.5 3 2 6.9 2 11.7c0 1.7.6 3.2 1.7 4.5L2 21l5-1.6c1.5.8 3.2 1.2 5 1.2 5.5 0 10-3.9 10-8.7S17.5 3 12 3z"/></svg></a>
+          <a href="tel:+17133024558" aria-label="Call Clean n Easy"><svg viewBox="0 0 24 24"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.4.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg></a>
+          <a href="#contact" aria-label="Find us in Rosharon"><svg viewBox="0 0 24 24"><path d="M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></a>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -195,5 +230,6 @@
 <script src="js/main.js"></script>
 <script type="module" src="js/hero3d.js"></script>
 <script type="module" src="js/scan3d.js"></script>
+<script type="module" src="js/ba3d.js"></script>
 </body>
 </html>
