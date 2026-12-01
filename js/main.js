@@ -3,6 +3,15 @@
 gsap.registerPlugin(ScrollTrigger);
 gsap.ticker.lagSmoothing(0); /* scan/animations track wall-clock even if frames are scarce */
 
+/* Lenis smooth scrolling, driven by GSAP's ticker */
+const lenis = new Lenis({ lerp: 0.09, smoothWheel: true });
+lenis.on('scroll', ScrollTrigger.update);
+gsap.ticker.add(t => lenis.raf(t * 1000));
+document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
+  const el = document.querySelector(a.getAttribute('href'));
+  if (el) { e.preventDefault(); lenis.scrollTo(el, { offset: -70 }); }
+}));
+
 /* header + mobile menu */
 const head = document.getElementById('siteHead');
 addEventListener('scroll', () => head.classList.toggle('scrolled', scrollY > 40), { passive: true });
@@ -35,6 +44,25 @@ gsap.utils.toArray('.gal-row figure').forEach((el, i) => {
     scrollTrigger: { trigger: el, start: 'top 92%' }
   });
 });
+
+/* gallery photos parallax continuously as the page scrolls */
+gsap.utils.toArray('.gal-row figure img').forEach(img => {
+  gsap.fromTo(img, { yPercent: -4.5 }, {
+    yPercent: 4.5, ease: 'none',
+    scrollTrigger: { trigger: img.closest('figure'), start: 'top bottom', end: 'bottom top', scrub: 0.6 }
+  });
+});
+
+/* ============ HERO — pinned scroll transformation ============ */
+gsap.timeline({
+  scrollTrigger: { trigger: '.hero', start: 'top top', end: '+=110%', scrub: 0.6, pin: true, anticipatePin: 1 }
+})
+  .to('.hero-word--top', { yPercent: -38, opacity: 0.2, ease: 'none' }, 0)
+  .to('.hero-word--bottom', { yPercent: 38, opacity: 0.2, ease: 'none' }, 0)
+  .to('#heroStage', { scale: 1.08, yPercent: 3, ease: 'none' }, 0)
+  .to('.hero-side, .hero-arrow', { opacity: 0, ease: 'none' }, 0)
+  .to('.hero-meta', { yPercent: 40, opacity: 0, ease: 'none' }, 0)
+  .to('.hero-strip', { yPercent: 70, opacity: 0, ease: 'none' }, 0);
 
 /* ============ the working detail scan ============ */
 const ZONES = [
@@ -69,34 +97,28 @@ function scanRender() {
     li.classList.toggle('scan', p >= ZONES[i].at && p < ZONES[i].at + 11);
   });
   if (p >= 100) { scanStatus.textContent = 'Complete'; scanFinal.style.display = 'flex'; }
-  else scanStatus.textContent = 'In progress…';
+  else { scanStatus.textContent = 'In progress\u2026'; scanFinal.style.display = 'none'; }
 }
-function playScan() {
-  if (scanTween) scanTween.kill();
-  rows.forEach(li => li.classList.remove('done', 'scan'));
-  scanFinal.style.display = 'none';
-  scanState.p = 0; scanRender();
-  scanTween = gsap.to(scanState, {
-    p: 100, duration: 7.5, ease: 'power1.inOut', onUpdate: scanRender,
-    onComplete: () => gsap.delayedCall(3.6, () => { if (scanInView) playScan(); })
-  });
-}
+scanRender();
+/* the scan is scroll-driven: the panel pins and your scroll runs the scan */
 const scanPanel = document.querySelector('.scan-panel');
-function scanEnter() {
-  scanPanel.classList.add('in');
-  scanInView = true;
-  if (scanTween && scanTween.isActive()) return;
-  if (scanTween && scanState.p < 100) { scanTween.resume(); return; }
-  playScan();
-}
-function scanLeave() { scanInView = false; if (scanTween) scanTween.pause(); }
-new IntersectionObserver(en => { en[0].isIntersecting ? scanEnter() : scanLeave(); }, { threshold: 0.18 }).observe(scanPanel);
-setInterval(() => { /* fallback if IO is shy */
-  const r = scanPanel.getBoundingClientRect();
-  const vis = r.top < innerHeight * 0.85 && r.bottom > innerHeight * 0.15;
-  if (vis && !scanInView) scanEnter();
-  if (!vis && scanInView) scanLeave();
-}, 700);
+ScrollTrigger.create({
+  trigger: '.scan-sec', start: 'top top',
+  end: () => '+=' + Math.round(innerHeight * (innerWidth < 760 ? 1.15 : 1.5)),
+  pin: true, scrub: 0.4, anticipatePin: 1,
+  onToggle: self => scanPanel.classList.toggle('in', self.isActive || self.progress > 0),
+  onUpdate: self => { scanState.p = self.progress * 100; scanRender(); }
+});
+
+/* Carithom panel: the giant word drifts against the scroll */
+gsap.fromTo('.ca-word', { xPercent: -1.8 }, {
+  xPercent: 1.8, ease: 'none',
+  scrollTrigger: { trigger: '.ba-sec', start: 'top bottom', end: 'bottom top', scrub: 0.7 }
+});
+gsap.fromTo('.ca-car', { scale: 0.965 }, {
+  scale: 1.02, ease: 'none',
+  scrollTrigger: { trigger: '.ba-sec', start: 'top bottom', end: 'bottom top', scrub: 0.7 }
+});
 
 /* ============ before / after — Carithom split drag ============ */
 const caPanel = document.getElementById('caPanel');
@@ -124,3 +146,5 @@ new IntersectionObserver((en, ob) => {
     onUpdate: () => { if (!caDrag) caSet(o.p); }
   });
 }, { threshold: 0.35 }).observe(caPanel);
+
+addEventListener('load', () => ScrollTrigger.refresh());

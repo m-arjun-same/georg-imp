@@ -278,3 +278,31 @@ a{color:inherit}
   .ca-side{display:none}
   .ca-car img{width:97%}
 }
+
+/* ===== motion pass: gallery overflow for parallax ===== */
+.gal-row figure img{height:109%;max-height:none}
+
+/* ===== PACKAGES — three-car showcase, ticket price tags ===== */
+.pack-sec{background:var(--obsidian);padding:clamp(48px,8vh,96px) clamp(12px,2.6vw,36px);overflow:hidden}
+.pack-head{display:flex;justify-content:space-between;align-items:flex-end;gap:22px;max-width:1460px;margin:0 auto}
+.pack-head h2{font-family:var(--disp);font-size:clamp(34px,4.6vw,64px);font-weight:900;color:var(--cream);line-height:1.02;margin:0}
+.pack-head p{max-width:340px;color:rgba(242,241,237,.6);font-size:13.5px;line-height:1.65;margin:0}
+.pack-stage{max-width:1460px;margin:30px auto 0;position:relative;border-radius:26px;background:radial-gradient(95% 130% at 50% 0%,#0B0B42 0%,#05051A 55%,#01000C 100%);border:1px solid rgba(255,255,255,.08);box-shadow:0 40px 90px rgba(0,0,0,.5);overflow:hidden}
+#packCanvas{width:100%;height:min(46vh,430px);display:block}
+.pack-tags{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding:46px 14px 16px}
+.ptag{position:relative;display:flex;align-items:stretch;background:var(--cream);color:#101116;border-radius:14px;text-decoration:none;box-shadow:0 14px 34px rgba(0,0,0,.45);transition:transform .35s cubic-bezier(.2,.8,.25,1)}
+.ptag::before{content:"";position:absolute;left:50%;top:-42px;height:42px;border-left:2px dashed rgba(255,255,255,.45)}
+.ptag:hover{transform:translateY(-4px)}
+.ptag-stub{writing-mode:vertical-rl;transform:rotate(180deg);font-size:9px;letter-spacing:.18em;font-weight:800;background:#101116;color:var(--cream);padding:12px 7px;display:flex;align-items:center;justify-content:center;border-radius:14px 0 0 14px}
+.ptag--free .ptag-stub{background:var(--crimson)}
+.ptag-main{flex:1;padding:13px 16px;display:flex;flex-direction:column;justify-content:center;border-left:2px dashed rgba(16,17,22,.22)}
+.ptag-main b{font-family:var(--disp);font-size:34px;font-weight:900;line-height:1}
+.ptag--free .ptag-main b{color:var(--crimson)}
+.ptag-main span{font-size:10.5px;letter-spacing:.16em;font-weight:700;color:#55565E;margin-top:5px}
+.ptag-book{align-self:center;font-size:11px;font-weight:800;letter-spacing:.08em;color:var(--crimson);padding:0 15px;white-space:nowrap}
+@media (max-width:760px){
+  .pack-head{flex-direction:column;align-items:flex-start}
+  #packCanvas{height:290px}
+  .pack-tags{grid-template-columns:1fr;padding-top:16px}
+  .ptag::before{display:none}
+}
