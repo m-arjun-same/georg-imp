@@ -64,51 +64,11 @@ gsap.timeline({
   .to('.hero-meta', { yPercent: 40, opacity: 0, ease: 'none' }, 0)
   .to('.hero-strip', { yPercent: 70, opacity: 0, ease: 'none' }, 0);
 
-/* ============ the working detail scan ============ */
-const ZONES = [
-  { at: 6,  zone: 'Paint',      find: 'Swirl marks & dull finish found',    need: 'Paint Correction' },
-  { at: 27, zone: 'Wheels',     find: 'Brake-dust build-up on all wheels',  need: 'Tire & Wheel Cleaning' },
-  { at: 48, zone: 'Body',       find: 'Road film & water spots on panels',  need: 'Hand Wash & Detail' },
-  { at: 69, zone: 'Interior',   find: 'Dust in vents, seats need care',     need: 'Interior Detailing' },
-  { at: 87, zone: 'Protection', find: 'No coating — paint is unprotected',  need: 'Ceramic Coating + Spray Wax' }
-];
-const resultsEl = document.getElementById('scanResults');
-resultsEl.innerHTML = ZONES.map(z =>
-  `<li><span class="dot"></span><span class="z">${z.zone.toUpperCase()}</span><span class="f">${z.find}</span><span class="n">${z.need}</span><span class="tick">✓</span></li>`).join('');
-const rows = [...resultsEl.children];
-const scanState = { p: 0 };
-let scanTween = null, scanInView = false;
-const scanBar = document.getElementById('scanBar');
-const scanPct = document.getElementById('scanPct');
-const scanMeter = document.getElementById('scanMeter');
-const scanStatus = document.getElementById('scanStatus');
-const scanFinal = document.getElementById('scanFinal');
-window.CNE = { scanP: 0 };
-
-function scanRender() {
-  const p = scanState.p;
-  window.CNE.scanP = p;
-  scanPct.textContent = Math.round(p) + '%';
-  scanMeter.style.width = p + '%';
-  scanBar.style.left = `calc(${p}% - 40px)`;
-  scanBar.style.opacity = p > 0 && p < 100 ? 1 : 0;
-  rows.forEach((li, i) => {
-    li.classList.toggle('done', p >= ZONES[i].at + 11);
-    li.classList.toggle('scan', p >= ZONES[i].at && p < ZONES[i].at + 11);
-  });
-  if (p >= 100) { scanStatus.textContent = 'Complete'; scanFinal.style.display = 'flex'; }
-  else { scanStatus.textContent = 'In progress\u2026'; scanFinal.style.display = 'none'; }
-}
-scanRender();
-/* the scan is scroll-driven: the panel pins and your scroll runs the scan */
-const scanPanel = document.querySelector('.scan-panel');
-ScrollTrigger.create({
-  trigger: '.scan-sec', start: 'top top',
-  end: () => '+=' + Math.round(innerHeight * (innerWidth < 760 ? 1.15 : 1.5)),
-  pin: true, scrub: 0.4, anticipatePin: 1,
-  onToggle: self => scanPanel.classList.toggle('in', self.isActive || self.progress > 0),
-  onUpdate: self => { scanState.p = self.progress * 100; scanRender(); }
-});
+/* scan panel: the title lines rise as it arrives (static panel, as the reference) */
+const scanPanelEl = document.querySelector('.scan-panel');
+new IntersectionObserver((en, ob) => {
+  if (en[0].isIntersecting) { scanPanelEl.classList.add('in'); ob.disconnect(); }
+}, { threshold: 0.25 }).observe(scanPanelEl);
 
 /* Carithom panel: the giant word drifts against the scroll */
 gsap.fromTo('.ca-word', { xPercent: -1.8 }, {
