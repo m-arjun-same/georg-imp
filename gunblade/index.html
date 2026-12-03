@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>LEON — the gunblade, built entirely in code</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400..900;1,400..900&family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400..800&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:Manrope,system-ui,sans-serif;color:#1c1e24;background:radial-gradient(120% 90% at 50% 0%,#ffffff 0%,#eceef1 55%,#d4d7dd 100%);min-height:100vh;overflow:hidden}
+  header{position:fixed;inset:0 0 auto 0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:20px 28px}
+  .logo{font-family:"IBM Plex Mono",monospace;letter-spacing:.35em;font-size:12px}
+  .tag{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.25em;color:#7a828e;text-transform:uppercase}
+  #stage{position:fixed;inset:0;z-index:0}
+  canvas{display:block;width:100%;height:100%}
+  .hero{position:relative;z-index:10;pointer-events:none;padding:92px 28px 0;text-align:center}
+  .hero h1{font-family:"Bodoni Moda",serif;font-weight:900;line-height:.85;font-size:clamp(52px,10vw,132px);color:#1c1e24}
+  .hero h1 em{font-style:italic;font-weight:500;color:#8a929e}
+  .hero p{margin:12px auto 0;max-width:520px;color:#5a6068;font-size:14.5px;line-height:1.6}
+  .hero p b{color:#1c1e24}
+  .panel{position:fixed;z-index:20;left:50%;transform:translateX(-50%);bottom:22px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center;width:min(96vw,700px)}
+  .panel button{cursor:pointer;border:1px solid rgba(28,30,36,.3);background:rgba(255,255,255,.7);backdrop-filter:blur(10px);color:#1c1e24;padding:11px 18px;border-radius:999px;font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;transition:all .25s}
+  .panel button:hover{border-color:#1c1e24}
+  .panel button.act{background:#1c1e24;color:#e8eaee;border-color:#1c1e24}
+  .hint{position:fixed;z-index:20;right:26px;bottom:96px;font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.22em;color:rgba(28,30,36,.45);text-transform:uppercase;text-align:right;line-height:2}
+  @media(max-width:640px){.hint{display:none}.hero{padding-top:80px}}
+</style>
+<script type="importmap">
+{"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/addons/"}}
+</script>
+</head>
+<body>
+<div id="stage"></div>
+<header><div class="logo">LEON ARMS</div><div class="tag">100% code · 0 model files · 0 images</div></header>
+<section class="hero">
+  <h1>GUN<em>BLADE</em></h1>
+  <p>Your reference, rebuilt procedurally — <b>chrome revolver cylinder, black grip,
+  lion-chain charm, and the long brushed blade</b> with its black lion engraving. No model file, no images.</p>
+</section>
+<div class="hint">Drag — spin<br/>Scroll — spin cylinder</div>
+<div class="panel">
+  <button id="spin">Spin cylinder</button>
+  <button id="swing" class="act">Swing blade</button>
+  <button id="turn" class="act">Turntable</button>
+</div>
+
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+const stage = document.getElementById('stage');
+const renderer = new THREE.WebGLRenderer({ antialias:true, alpha:true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setSize(innerWidth, innerHeight);
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.12;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+stage.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+const camera = new THREE.PerspectiveCamera(30, innerWidth/innerHeight, 0.1, 100);
+camera.position.set(2.4, 0.3, 11.8); camera.lookAt(0, -0.2, 0);
+
+const key = new THREE.DirectionalLight(0xffffff, 2.8);
+key.position.set(4, 6, 4); key.castShadow = true; key.shadow.mapSize.set(2048, 2048); scene.add(key);
+const rim = new THREE.PointLight(0xbfd0e0, 14, 30); rim.position.set(-5, 2, -3); scene.add(rim);
+scene.add(new THREE.AmbientLight(0xffffff, 0.5));
+const gleam = new THREE.PointLight(0xffffff, 0, 9); scene.add(gleam);
+
+const ground = new THREE.Mesh(new THREE.CircleGeometry(11, 48), new THREE.ShadowMaterial({ opacity: 0.14 }));
+ground.rotation.x = -Math.PI/2; ground.position.y = -3.4; ground.receiveShadow = true; scene.add(ground);
+
+/* canvas textures: brushed steel + lion engraving */
+function brushedTexture(){
+  const c = document.createElement('canvas'); c.width = 256; c.height = 1024;
+  const g = c.getContext('2d');
+  g.fillStyle = '#8f959c'; g.fillRect(0,0,256,1024);
+  for (let i=0;i<2600;i++){
+    const x = Math.random()*256, v = 130 + Math.random()*90 | 0;
+    g.strokeStyle = `rgba(${v},${v},${v+6},${0.05+Math.random()*0.1})`;
+    g.beginPath(); g.moveTo(x, 0); g.lineTo(x + (Math.random()-0.5)*3, 1024); g.stroke();
+  }
+  const t = new THREE.CanvasTexture(c);
+  t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  return t;
+}
+function lionTexture(){
+  const c = document.createElement('canvas'); c.width = 512; c.height = 512;
+  const g = c.getContext('2d');
+  g.clearRect(0,0,512,512);
+  g.strokeStyle = '#101216'; g.fillStyle = '#101216'; g.lineWidth = 7; g.lineCap = 'round';
+  // tribal flame-lion: layered sweeping curves + spikes, drawn in code
+  const fl = (x0,y0,x1,y1,x2,y2)=>{ g.beginPath(); g.moveTo(x0,y0); g.quadraticCurveTo(x1,y1,x2,y2); g.stroke(); };
+  for (let i=0;i<9;i++){
+    const bx = 150 + i*26, sway = Math.sin(i*1.2)*38;
+    fl(bx, 470, bx + sway, 300, bx + sway*0.4 + (i%3)*14, 150 - i*8);
+  }
+  for (let i=0;i<7;i++){
+    const bx = 330 - i*22, sway = Math.cos(i*1.1)*30;
+    fl(bx, 460, bx + sway, 320, bx - sway*0.3, 190 - i*10);
+  }
+  // mane spikes
+  for (let i=0;i<12;i++){
+    const a = (i/12) * Math.PI * 1.5 - 0.4;
+    const cx = 256 + Math.cos(a)*86, cy = 265 + Math.sin(a)*86;
+    const tx = 256 + Math.cos(a)*138, ty = 265 + Math.sin(a)*138;
+    g.beginPath(); g.moveTo(cx,cy); g.quadraticCurveTo(cx+18, cy-24, tx, ty); g.stroke();
+  }
+  // lion face
+  g.beginPath(); g.arc(256, 265, 74, 0, Math.PI*2); g.lineWidth = 8; g.stroke();
+  g.beginPath(); g.moveTo(218,240); g.lineTo(238,252); g.lineTo(218,262); g.closePath(); g.fill(); // eye L (angular)
+  g.beginPath(); g.moveTo(294,240); g.lineTo(274,252); g.lineTo(294,262); g.closePath(); g.fill(); // eye R
+  g.beginPath(); g.moveTo(240,292); g.quadraticCurveTo(256,282,272,292); g.quadraticCurveTo(256,306,240,292); g.fill(); // nose/muzzle
+  fl(228,318, 240,342, 222,362); fl(284,318, 272,342, 290,362); // jaw wisps
+  fl(256,368, 250,404, 262,438);
+  const t = new THREE.CanvasTexture(c);
+  t.anisotropy = 4;
+  return t;
+}
+
+const chrome = new THREE.MeshPhysicalMaterial({ color:0xe8ebee, metalness:1, roughness:0.13, envMapIntensity:1.4, clearcoat:0.6, clearcoatRoughness:0.2 });
+const chromeSoft = new THREE.MeshStandardMaterial({ color:0xc9ced4, metalness:1, roughness:0.3 });
+const blackGrip = new THREE.MeshPhysicalMaterial({ color:0x0e0f12, metalness:0.25, roughness:0.42, clearcoat:0.8, clearcoatRoughness:0.25 });
+const darkMat = new THREE.MeshStandardMaterial({ color:0x14161a, metalness:0.7, roughness:0.45 });
+const bladeMat = new THREE.MeshStandardMaterial({ color:0xd6dade, metalness:0.85, roughness:0.3, roughnessMap:brushedTexture(), envMapIntensity:1.5 });
+const edgeMat = new THREE.MeshStandardMaterial({ color:0xf2f4f6, metalness:1, roughness:0.12 });
+
+function sh(m){ m.castShadow = true; m.receiveShadow = true; return m; }
+function spline(points, depth, mat, bevel=0.03){
+  const v = points.map(p => new THREE.Vector2(p[0], p[1]));
+  const curve = new THREE.SplineCurve(v);
+  const smooth = curve.getPoints(points.length * 6);
+  const g = new THREE.ExtrudeGeometry(new THREE.Shape(smooth), { depth, bevelEnabled:true, bevelThickness:bevel, bevelSize:bevel*0.9, bevelSegments:3 });
+  g.translate(0,0,-depth/2);
+  return sh(new THREE.Mesh(g, mat));
+}
+function box(w,h,d,mat,x=0,y=0,z=0){ const m=sh(new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat)); m.position.set(x,y,z); return m; }
+function tube(points, radius, mat){
+  const curve = new THREE.CatmullRomCurve3(points.map(p=>new THREE.Vector3(...p)));
+  return sh(new THREE.Mesh(new THREE.TubeGeometry(curve, 40, radius, 8), mat));
+}
+
+/* ================= weapon (grip top, blade down -Y, presented diagonally) ================= */
+const weapon = new THREE.Group(); scene.add(weapon);
+const tilt = new THREE.Group(); weapon.add(tilt);
+tilt.rotation.z = 0.62;              // the diagonal pose from your image
+tilt.position.y = 0.25;
+weapon.scale.setScalar(0.8);
+
+/* ---- blade ---- */
+const blade = spline([
+  [0.34,0.55],[0.36,-0.6],[0.35,-1.8],[0.33,-3.1],[0.28,-4.15],[0.16,-4.75],[0.02,-5.15],[-0.1,-5.3],
+  [-0.13,-4.9],[-0.2,-4.2],[-0.3,-3.0],[-0.34,-1.6],[-0.35,-0.4],[-0.3,0.55]
+], 0.085, bladeMat, 0.028);
+tilt.add(blade);
+/* bright cutting edge strip along the left side */
+const edge = spline([
+  [-0.3,0.4],[-0.335,-1.2],[-0.33,-2.8],[-0.27,-4.1],[-0.15,-4.72],[-0.03,-5.12],
+  [-0.09,-4.86],[-0.16,-4.15],[-0.24,-2.9],[-0.26,-1.2],[-0.24,0.4]
+], 0.095, edgeMat, 0.012);
+tilt.add(edge);
+/* lion engraving on both faces */
+const lionTex = lionTexture();
+for (const side of [1,-1]){
+  const decal = new THREE.Mesh(
+    new THREE.PlaneGeometry(0.88, 0.88),
+    new THREE.MeshStandardMaterial({ map:lionTex, transparent:true, metalness:0.4, roughness:0.5, polygonOffset:true, polygonOffsetFactor:-1 })
+  );
+  decal.position.set(0.01, -1.7, side * 0.08);
+  if (side < 0) decal.rotation.y = Math.PI;
+  tilt.add(decal);
+}
+/* mechanism slot + rod on the blade spine (the gunblade's firing rod) */
+tilt.add(box(0.07,0.62,0.05, darkMat, 0.22, 0.28, 0.055));
+tilt.add(box(0.03,0.5,0.03, chromeSoft, 0.22, 0.3, 0.06));
+tilt.add(box(0.12,0.09,0.1, chromeSoft, 0.2, -0.05, 0));
+
+/* ---- cylinder housing / frame ---- */
+const housing = spline([
+  [-0.44,1.62],[0.42,1.62],[0.52,1.3],[0.5,0.86],[0.34,0.6],[-0.34,0.6],[-0.5,0.9],[-0.5,1.32]
+], 0.5, chromeSoft, 0.04);
+tilt.add(housing);
+/* angular trigger guard with a real hole, on the right of the housing */
+(function(){
+  const s = new THREE.Shape();
+  s.moveTo(0.3,1.35); s.lineTo(0.78,1.3); s.lineTo(0.86,0.95); s.lineTo(0.62,0.62); s.lineTo(0.34,0.7); s.lineTo(0.36,1.0); s.closePath();
+  const hole = new THREE.Path();
+  hole.absarc(0.58, 1.0, 0.15, 0, Math.PI*2, true);
+  s.holes.push(hole);
+  const g = new THREE.ExtrudeGeometry(s, { depth:0.16, bevelEnabled:true, bevelThickness:0.02, bevelSize:0.018, bevelSegments:2 });
+  g.translate(0,0,-0.08);
+  tilt.add(sh(new THREE.Mesh(g, chromeSoft)));
+})();
+const trigger = sh(new THREE.Mesh(new THREE.TorusGeometry(0.13,0.028,10,28,Math.PI*0.85), chrome));
+trigger.position.set(0.56,1.06,0); trigger.rotation.z = 2.4; tilt.add(trigger);
+/* hammer + rear sight nub */
+const hammer = spline([[0,0],[0.14,0.05],[0.2,0.2],[0.1,0.28],[-0.03,0.14]], 0.1, chromeSoft, 0.015);
+hammer.position.set(-0.42,1.6,0); hammer.rotation.z = 0.7; tilt.add(hammer);
+tilt.add(box(0.1,0.09,0.12, chromeSoft, -0.3,1.72,0));
+
+/* ---- THE cylinder — axis along the weapon, spins ---- */
+const cylinder = new THREE.Group(); cylinder.position.set(0, 1.12, 0); tilt.add(cylinder);
+const cylBody = sh(new THREE.Mesh(new THREE.CylinderGeometry(0.335,0.335,0.78,72), chrome));
+cylinder.add(cylBody);
+const ringTop = sh(new THREE.Mesh(new THREE.TorusGeometry(0.335,0.028,12,72), chromeSoft));
+ringTop.rotation.x = Math.PI/2; ringTop.position.y = 0.39; cylinder.add(ringTop);
+const ringBot = ringTop.clone(); ringBot.position.y = -0.39; cylinder.add(ringBot);
+for (let i=0;i<6;i++){
+  const a = i/6 * Math.PI*2;
+  const flute = sh(new THREE.Mesh(new THREE.CylinderGeometry(0.045,0.045,0.7,14), chromeSoft));
+  flute.position.set(Math.cos(a)*0.315, 0, Math.sin(a)*0.315);
+  cylinder.add(flute);
+  for (const end of [1,-1]){
+    const chamber = new THREE.Mesh(new THREE.CylinderGeometry(0.062,0.062,0.03,18), darkMat);
+    chamber.position.set(Math.cos(a)*0.19, end*0.4, Math.sin(a)*0.19);
+    cylinder.add(chamber);
+  }
+}
+const axle = sh(new THREE.Mesh(new THREE.CylinderGeometry(0.06,0.06,0.9,18), darkMat));
+cylinder.add(axle);
+
+/* ---- grip (black, curved, finger scallops) ---- */
+const grip = spline([
+  [-0.3,1.66],[0.22,1.7],[0.42,2.15],[0.52,2.75],[0.5,3.2],[0.34,3.42],[0.05,3.44],
+  [-0.14,3.2],[-0.2,2.7],[-0.24,2.25],[-0.3,2.0]
+], 0.34, blackGrip, 0.05);
+grip.position.set(0.28,0,0); grip.rotation.z = -0.18; tilt.add(grip);
+/* scallop shadows on the grip front */
+for (let i=0;i<3;i++){
+  const sc = sh(new THREE.Mesh(new THREE.SphereGeometry(0.075,16,12), darkMat));
+  sc.position.set(0.62 - i*0.03, 2.15 + i*0.22, 0); sc.scale.set(0.6,1,1.6);
+  sc.rotation.z = -0.18; tilt.add(sc);
+}
+const screw = sh(new THREE.Mesh(new THREE.CylinderGeometry(0.035,0.035,0.37,14), chrome));
+screw.rotation.x = Math.PI/2; screw.position.set(0.42,2.9,0); tilt.add(screw);
+
+/* ---- chain + lion charm from the grip butt ---- */
+const chain = new THREE.Group(); tilt.add(chain);
+const linkGeo = new THREE.TorusGeometry(0.045,0.013,8,18);
+const chainPts = [];
+for (let i=0;i<=16;i++){
+  const t = i/16;
+  chainPts.push(new THREE.Vector3(0.52 + Math.sin(t*2.2)*0.1 + t*0.16, 3.38 - t*1.05, 0.02));
+}
+chainPts.forEach((p,i)=>{
+  const link = sh(new THREE.Mesh(linkGeo, chromeSoft));
+  link.position.copy(p);
+  link.rotation.set(i%2 ? Math.PI/2 : 0, i%2 ? 0 : Math.PI/2, i*0.4);
+  chain.add(link);
+});
+/* lion head charm — stylised: head + mane spikes */
+const charm = new THREE.Group();
+charm.position.copy(chainPts[16]).add(new THREE.Vector3(0.03,-0.14,0.02));
+const head = sh(new THREE.Mesh(new THREE.SphereGeometry(0.11,24,18), chrome));
+head.scale.set(1,1.1,0.7); charm.add(head);
+for (let i=0;i<10;i++){
+  const a = i/10 * Math.PI*2;
+  const spike = sh(new THREE.Mesh(new THREE.ConeGeometry(0.035,0.11,8), chrome));
+  spike.position.set(Math.cos(a)*0.12, Math.sin(a)*0.12, 0);
+  spike.rotation.z = a - Math.PI/2;
+  charm.add(spike);
+}
+const snout = sh(new THREE.Mesh(new THREE.ConeGeometry(0.05,0.1,10), chrome));
+snout.rotation.x = Math.PI/2; snout.position.set(0,-0.03,0.09); charm.add(snout);
+chain.add(charm);
+chain.userData.base = chainPts.map(p=>p.clone());
+
+/* ================= movement ================= */
+let cylVel = 0, cylTarget = null, swingT = 1, turntable = true;
+function spin(){ cylVel += 13 + Math.random()*5; cylTarget = null; }
+function swing(){ if (swingT >= 1) swingT = 0; }
+document.getElementById('spin').addEventListener('click', spin);
+document.getElementById('swing').addEventListener('click', swing);
+const turnBtn = document.getElementById('turn');
+turnBtn.addEventListener('click', ()=>{ turntable = !turntable; turnBtn.classList.toggle('act', turntable); });
+addEventListener('wheel', spin, { passive:true });
+addEventListener('keydown', e=>{ if(e.code==='Space'){ e.preventDefault(); swing(); } });
+
+let dragging=false, px=0, py=0, vy=0, vx=0.05, idleT=0;
+addEventListener('pointerdown', e=>{ if(e.target.closest('.panel')) return; dragging=true; px=e.clientX; py=e.clientY; idleT=0; });
+addEventListener('pointermove', e=>{ if(!dragging) return; vy += (e.clientX-px)*0.005; vx += (e.clientY-py)*0.003; px=e.clientX; py=e.clientY; });
+addEventListener('pointerup', ()=> dragging=false);
+
+const clock = new THREE.Clock();
+function tick(){
+  requestAnimationFrame(tick);
+  const dt = Math.min(clock.getDelta(), 0.05);
+  const t = clock.elapsedTime;
+  idleT += dt;
+
+  if (turntable && !dragging && idleT > 1.5) weapon.rotation.y += dt * 0.4;
+  if (dragging || idleT <= 1.5) weapon.rotation.y += vy * dt * 2.4;
+  weapon.rotation.x += ((THREE.MathUtils.clamp(vx,-0.35,0.45)) - weapon.rotation.x) * dt * 3;
+  vx *= 0.96; vy *= 0.985;
+  weapon.position.y = Math.sin(t*1.2) * 0.05;
+
+  /* swing: the whole weapon sweeps down and back */
+  if (swingT < 1){
+    swingT = Math.min(1, swingT + dt * 1.6);
+    const s = Math.sin(swingT * Math.PI);
+    tilt.rotation.z = 0.62 - 0.85 * s;
+    tilt.rotation.x = 0.25 * s;
+    if (swingT >= 1){ tilt.rotation.z = 0.62; tilt.rotation.x = 0; }
+  }
+  /* cylinder spin with chamber snap */
+  if (Math.abs(cylVel) > 0.01){
+    cylinder.rotation.y -= cylVel * dt;
+    cylVel *= Math.pow(0.1, dt);
+    if (Math.abs(cylVel) <= 0.4){ const step = Math.PI/3; cylTarget = Math.round(cylinder.rotation.y/step)*step; cylVel = 0; }
+  } else if (cylTarget !== null){
+    cylinder.rotation.y += (cylTarget - cylinder.rotation.y) * Math.min(1, dt*10);
+  }
+  /* chain sway */
+  chain.rotation.z = Math.sin(t*1.7) * 0.06;
+  chain.rotation.x = Math.sin(t*1.3 + 1) * 0.05;
+  charm.rotation.y = Math.sin(t*2.1) * 0.4;
+  /* gleam sweep along the blade every few seconds */
+  const gt = (t % 4.5) / 4.5;
+  if (gt < 0.35){
+    const lt = gt / 0.35;
+    gleam.position.set(-0.4 + tilt.position.x, 2.4 - lt * 6.4, 1.1);
+    gleam.intensity = 26 * Math.sin(lt * Math.PI);
+  } else gleam.intensity = 0;
+
+  renderer.render(scene, camera);
+}
+tick();
+
+addEventListener('resize', ()=>{
+  camera.aspect = innerWidth/innerHeight; camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth, innerHeight);
+});
+</script>
+</body>
+</html>
