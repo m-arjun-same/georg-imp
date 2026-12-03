@@ -42,10 +42,23 @@ footer h2{font-size:clamp(34px,5vw,60px)}footer p{color:#cfc7b2}
 #prog{position:fixed;right:22px;top:50%;transform:translateY(-50%);z-index:10;display:flex;flex-direction:column;gap:10px}
 #prog i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.3);display:block}#prog i.on{background:var(--gold)}
 @media(max-width:640px){header nav{display:none}section{padding:14vh 5vw}.card{padding:26px 22px}}
+
+.tail{position:relative;z-index:6;background:linear-gradient(180deg,rgba(12,11,9,.92),#0c0b09 12%);padding:90px 7vw}
+.tail h2{font-size:clamp(36px,5vw,64px)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;margin-top:34px}
+.bcard{background:linear-gradient(165deg,#171410,#100e0b);border:1px solid rgba(232,182,42,.28);padding:26px;border-radius:6px;opacity:0;transform:translateY(34px);transition:.8s}
+.bcard.in{opacity:1;transform:none}.bcard h3{font-family:'Bodoni Moda',serif;font-size:24px;color:var(--gold);margin-bottom:10px}
+.bcard p{font-size:15px}.bcard .n{font-size:11px;letter-spacing:.3em;color:#9a917c;text-transform:uppercase;display:block;margin-bottom:12px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;margin-top:30px}
+.step{border-top:2px solid var(--gold);padding-top:16px}.step b{font-family:'Bodoni Moda',serif;font-size:38px;color:var(--gold);display:block}
+details{border-bottom:1px solid rgba(244,239,228,.18);padding:18px 0}summary{cursor:pointer;font-size:18px;font-family:'Bodoni Moda',serif}
+details p{margin-top:10px;color:#d8d0ba}
+.bigcta{text-align:center;padding:110px 7vw;background:radial-gradient(ellipse at center,rgba(232,182,42,.16),transparent 65%)}
+.bigcta h2{font-size:clamp(44px,8vw,96px)}
 </style></head><body>
 <div id="loader"><div style="font-size:42px">Clean <span style="color:var(--gold)">n</span> Easy</div><small>Warming the bay</small></div>
 <div id="stage"></div><div class="vig"></div><div class="grain"></div>
-<header><div class="logo">CLEAN <b>N</b> EASY</div><nav><a href="#services">Services</a><a href="#packages">Packages</a><a href="#visit">Visit</a></nav><div style="font-size:12px;letter-spacing:.25em">ROSHARON · TX</div></header>
+<header><div class="logo">CLEAN <b>N</b> EASY</div><nav><a href="#services">Services</a><a href="#packages">Packages</a><a href="#visit">Visit</a><a href="#details">Details</a><a href="#faq">FAQ</a></nav><div style="font-size:12px;letter-spacing:.25em">ROSHARON · TX</div></header>
 <div id="prog"><i></i><i></i><i></i><i></i><i></i><i></i></div>
 <main>
 <section class="hero" data-cue="0"><div class="card data-no="01" data-no="01"><div class="kicker">Luxury Detail Shop — Est. Grand Opening 21 Nov</div><h1>Drive Clean.<br><em>Ride Easy.</em></h1><p>Premium care. Unmatched quality. A sculptural garage journey — scroll, and roll up to the bay with us.</p></div></section>
@@ -55,6 +68,38 @@ footer h2{font-size:clamp(34px,5vw,60px)}footer p{color:#cfc7b2}
 <section data-cue="4"><div class="card data-no="05"><div class="kicker">The Roll Out</div><h2>Out gleaming</h2><p>Foam, polish, ceramic — then the door lifts and the car rolls back into the Texas light, water beading off a finish you can read your watch in.</p></div></section>
 <section id="visit" data-cue="5"><div class="card right bottom data-no="06"><div class="kicker">Visit</div><h2>Book your detail</h2><p>George Paillant · Clean n Easy Luxury Detail Shop<br>15098 Highway 6, Rosharon, TX 77583<br>Instagram @cleaneasy00</p><a class="btn" href="https://wa.me/17133024558">WhatsApp +1 713 302 4558</a> <a class="btn alt" href="tel:+17133024558">Call the shop</a></div></section>
 </main>
+
+<div class="tail" id="details">
+<div class="kicker">Services</div><h2>Everything your car needs</h2>
+<div class="grid">
+<div class="bcard"><span class="n">Service 01</span><h3>Hand Wash &amp; Detail</h3><p>A careful hand wash, tire shine and full detailing — inside and out. The full service from the flyer: cars $35, trucks $50.</p></div>
+<div class="bcard"><span class="n">Service 02</span><h3>Paint Correction</h3><p>Swirls, light scratches and dull paint worked back to a deep, even gloss — detail like a pro.</p></div>
+<div class="bcard"><span class="n">Service 03</span><h3>Ceramic Coating</h3><p>A hard, glossy shield over corrected paint, so water beads off and the shine holds.</p></div>
+<div class="bcard"><span class="n">Service 04</span><h3>Interior Detailing</h3><p>Seats, carpets, dash and glass — the cabin brought back to fresh, clean and easy.</p></div>
+<div class="bcard"><span class="n">Service 05</span><h3>Tire &amp; Wheel Cleaning</h3><p>Brake dust and road grime lifted, tires dressed — the finishing touch on every full service.</p></div>
+<div class="bcard"><span class="n">Grand Opening</span><h3>Free Spray Wax</h3><p>Bring the flyer and your spray wax is free. Premium care, unmatched quality — that's the house rule.</p></div>
+</div></div>
+<div class="tail" id="process" style="padding-top:10px">
+<div class="kicker">How It Works</div><h2>From roll-up to roll-out</h2>
+<div class="steps">
+<div class="step"><b>01</b><h3>Roll Up</h3><p>Drive in at 15098 Highway 6, Rosharon — behind Domino's and Allstate — or message us first on WhatsApp.</p></div>
+<div class="step"><b>02</b><h3>Wash &amp; Foam</h3><p>Hand wash and foam work over every panel, wheels and tires included.</p></div>
+<div class="step"><b>03</b><h3>Correct &amp; Coat</h3><p>Paint correction and ceramic work where your car needs it, interior detailed to match.</p></div>
+<div class="step"><b>04</b><h3>Roll Out</h3><p>Final check in the light, tire shine on, and you drive clean and ride easy.</p></div>
+</div></div>
+<div class="tail" id="faq" style="padding-top:10px">
+<div class="kicker">Questions</div><h2>Good to know</h2>
+<details><summary>How much is a full service?</summary><p>Cars $35 and trucks $50 for full service — hand wash, tire shine, detailing, interior &amp; exterior (20 Nov flyer).</p></details>
+<details><summary>Where is the shop?</summary><p>15098 Highway 6, Rosharon, TX 77583 — behind Domino's and Allstate.</p></details>
+<details><summary>Is the spray wax really free?</summary><p>Yes — free spray wax with the flyer, our grand-opening special.</p></details>
+<details><summary>How do I book?</summary><p>WhatsApp or call George at +1 713 302 4558, or message @cleaneasy00 on Instagram.</p></details>
+</div>
+<div class="tail bigcta" id="book">
+<div class="kicker">Clean n Easy · Rosharon, Texas</div><h2>Ready to shine?</h2>
+<p style="margin:14px auto 0">Premium care. Unmatched quality.</p>
+<a class="btn" href="https://wa.me/17133024558">Book on WhatsApp</a> <a class="btn alt" href="tel:+17133024558">+1 713 302 4558</a>
+</div>
+
 <footer><h2>Clean n Easy</h2><p>Drive Clean • Ride Easy — Premium Care. Unmatched Quality. · Rosharon, Texas · +1 713 302 4558</p></footer>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <script type="module">
@@ -165,6 +210,6 @@ function frame(){requestAnimationFrame(frame);cur+=(target-cur)*.055;const u=cur
  renderer.render(scene,camera)}
 frame();
 addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
-const io=new IntersectionObserver(e=>e.forEach(v=>v.isIntersecting&&v.target.classList.add('in')),{threshold:.25});document.querySelectorAll('.card').forEach(c=>io.observe(c));
+const io=new IntersectionObserver(e=>e.forEach(v=>v.isIntersecting&&v.target.classList.add('in')),{threshold:.25});document.querySelectorAll('.card,.bcard').forEach(c=>io.observe(c));
 setTimeout(()=>document.getElementById('loader').classList.add('done'),900);
 </script></body></html>
