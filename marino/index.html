@@ -17,7 +17,10 @@ header nav{display:flex;gap:26px;font-size:12px;letter-spacing:.28em;text-transf
 header nav a{color:inherit;text-decoration:none}
 main{position:relative;z-index:5}
 section{min-height:150vh;position:relative;display:flex;align-items:flex-start;padding:16vh 7vw}
-.card{max-width:560px;background:rgba(12,11,9,.55);backdrop-filter:blur(8px);border:1px solid rgba(244,239,228,.16);padding:34px 36px;border-radius:4px}
+.card{position:relative;max-width:580px;background:linear-gradient(160deg,rgba(18,16,12,.78),rgba(12,11,9,.55));backdrop-filter:blur(12px);border:1px solid rgba(232,182,42,.35);box-shadow:0 30px 80px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.08);padding:38px 40px;border-radius:6px;opacity:0;transform:translateY(46px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.card.in{opacity:1;transform:none}
+.card::before{content:attr(data-no);position:absolute;margin:-58px 0 0 -14px;font-family:'Bodoni Moda',serif;font-size:64px;color:transparent;-webkit-text-stroke:1px rgba(232,182,42,.5)}
+section{position:relative}
 .kicker{font-size:12px;letter-spacing:.34em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
 h1,h2{font-family:"Bodoni Moda",serif;font-weight:600;line-height:.98}
 h1{font-size:clamp(56px,10vw,132px)}h2{font-size:clamp(40px,6vw,76px);margin-bottom:16px}
@@ -29,7 +32,7 @@ p{font-size:17px;line-height:1.65;font-weight:300;max-width:46ch}
 .price b{font-family:"Bodoni Moda",serif;font-size:32px;display:block;color:var(--gold)}
 .menu{list-style:none;margin-top:10px}.menu li{display:flex;justify-content:space-between;gap:20px;padding:13px 0;border-bottom:1px solid rgba(244,239,228,.18);font-size:16px}
 .menu li span:last-child{color:var(--gold);font-family:"Bodoni Moda",serif}
-.btn{display:inline-block;margin-top:22px;background:var(--gold);color:#141005;padding:15px 26px;text-decoration:none;letter-spacing:.18em;text-transform:uppercase;font-size:13px;font-weight:600}
+.btn{transition:.25s}.btn:hover{background:#ffd34d;transform:translateY(-2px)}.btn{display:inline-block;margin-top:22px;background:var(--gold);color:#141005;padding:15px 26px;text-decoration:none;letter-spacing:.18em;text-transform:uppercase;font-size:13px;font-weight:600}
 .btn.alt{background:transparent;color:var(--cream);border:1px solid rgba(244,239,228,.4)}
 .right{margin-left:auto}.bottom{align-self:flex-end}
 footer{position:relative;z-index:5;background:#080706;padding:70px 7vw 40px;border-top:1px solid rgba(244,239,228,.14)}
@@ -45,12 +48,12 @@ footer h2{font-size:clamp(34px,5vw,60px)}footer p{color:#cfc7b2}
 <header><div class="logo">CLEAN <b>N</b> EASY</div><nav><a href="#services">Services</a><a href="#packages">Packages</a><a href="#visit">Visit</a></nav><div style="font-size:12px;letter-spacing:.25em">ROSHARON · TX</div></header>
 <div id="prog"><i></i><i></i><i></i><i></i><i></i><i></i></div>
 <main>
-<section class="hero" data-cue="0"><div class="card"><div class="kicker">Luxury Detail Shop — Est. Grand Opening 21 Nov</div><h1>Drive Clean.<br><em>Ride Easy.</em></h1><p>Premium care. Unmatched quality. A sculptural garage journey — scroll, and roll up to the bay with us.</p></div></section>
-<section data-cue="1"><div class="card right"><div class="kicker">The Approach</div><h2>Roll up on Highway 6</h2><p>15098 Highway 6, Rosharon, Texas — behind Domino's and Allstate. Black and gold, crown over the door. You can't miss the shine coming off the forecourt.</p></div></section>
-<section id="packages" data-cue="2"><div class="card"><div class="kicker">The Bay Door Opens</div><h2>Full service, honest prices</h2><p>Hand wash, tire shine, detailing, interior &amp; exterior — and a free spray wax with the flyer.</p><div class="price"><div><b>$35</b>Cars · Full Service</div><div><b>$50</b>Trucks · Full Service</div><div><b>FREE</b>Spray Wax · With Flyer</div></div></div></section>
-<section id="services" data-cue="3"><div class="card right"><div class="kicker">Inside The Bay</div><h2>Detail like a pro</h2><ul class="menu"><li><span>Hand Wash &amp; Detail</span><span>01</span></li><li><span>Paint Correction</span><span>02</span></li><li><span>Ceramic Coating</span><span>03</span></li><li><span>Interior Detailing</span><span>04</span></li><li><span>Tire &amp; Wheel Cleaning</span><span>05</span></li></ul></div></section>
-<section data-cue="4"><div class="card"><div class="kicker">The Roll Out</div><h2>Out gleaming</h2><p>Foam, polish, ceramic — then the door lifts and the car rolls back into the Texas light, water beading off a finish you can read your watch in.</p></div></section>
-<section id="visit" data-cue="5"><div class="card right bottom"><div class="kicker">Visit</div><h2>Book your detail</h2><p>George Paillant · Clean n Easy Luxury Detail Shop<br>15098 Highway 6, Rosharon, TX 77583<br>Instagram @cleaneasy00</p><a class="btn" href="https://wa.me/17133024558">WhatsApp +1 713 302 4558</a> <a class="btn alt" href="tel:+17133024558">Call the shop</a></div></section>
+<section class="hero" data-cue="0"><div class="card data-no="01" data-no="01"><div class="kicker">Luxury Detail Shop — Est. Grand Opening 21 Nov</div><h1>Drive Clean.<br><em>Ride Easy.</em></h1><p>Premium care. Unmatched quality. A sculptural garage journey — scroll, and roll up to the bay with us.</p></div></section>
+<section data-cue="1"><div class="card right data-no="02"><div class="kicker">The Approach</div><h2>Roll up on Highway 6</h2><p>15098 Highway 6, Rosharon, Texas — behind Domino's and Allstate. Black and gold, crown over the door. You can't miss the shine coming off the forecourt.</p></div></section>
+<section id="packages" data-cue="2"><div class="card data-no="03"><div class="kicker">The Bay Door Opens</div><h2>Full service, honest prices</h2><p>Hand wash, tire shine, detailing, interior &amp; exterior — and a free spray wax with the flyer.</p><div class="price"><div><b>$35</b>Cars · Full Service</div><div><b>$50</b>Trucks · Full Service</div><div><b>FREE</b>Spray Wax · With Flyer</div></div></div></section>
+<section id="services" data-cue="3"><div class="card right data-no="04"><div class="kicker">Inside The Bay</div><h2>Detail like a pro</h2><ul class="menu"><li><span>Hand Wash &amp; Detail</span><span>01</span></li><li><span>Paint Correction</span><span>02</span></li><li><span>Ceramic Coating</span><span>03</span></li><li><span>Interior Detailing</span><span>04</span></li><li><span>Tire &amp; Wheel Cleaning</span><span>05</span></li></ul></div></section>
+<section data-cue="4"><div class="card data-no="05"><div class="kicker">The Roll Out</div><h2>Out gleaming</h2><p>Foam, polish, ceramic — then the door lifts and the car rolls back into the Texas light, water beading off a finish you can read your watch in.</p></div></section>
+<section id="visit" data-cue="5"><div class="card right bottom data-no="06"><div class="kicker">Visit</div><h2>Book your detail</h2><p>George Paillant · Clean n Easy Luxury Detail Shop<br>15098 Highway 6, Rosharon, TX 77583<br>Instagram @cleaneasy00</p><a class="btn" href="https://wa.me/17133024558">WhatsApp +1 713 302 4558</a> <a class="btn alt" href="tel:+17133024558">Call the shop</a></div></section>
 </main>
 <footer><h2>Clean n Easy</h2><p>Drive Clean • Ride Easy — Premium Care. Unmatched Quality. · Rosharon, Texas · +1 713 302 4558</p></footer>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
@@ -102,6 +105,25 @@ box(7,1,.15,M.black,0,3.6,RZ-3.75,room);
 for(let s=0;s<3;s++){const stack=new THREE.Group();for(let i=0;i<4;i++){const tire=new THREE.Mesh(new THREE.TorusGeometry(.42,.17,12,28),M.dark);tire.rotation.x=Math.PI/2;tire.position.y=.2+i*.34;tire.castShadow=true;stack.add(tire)}stack.position.set(s===0?-5.6:5.6,0,RZ-1+s*3);room.add(stack)}
 {const shelf=new THREE.Group();for(let lvl=0;lvl<3;lvl++){box(2.6,.07,.5,M.dark,0,.6+lvl*.8,0,shelf);for(let b=0;b<5;b++){const bot=new THREE.Mesh(new THREE.CylinderGeometry(.09,.09,.34,12),[M.gold,M.white,new THREE.MeshStandardMaterial({color:0x2aa7df,roughness:.4})][b%3]);bot.position.set(-1+b*.5,.85+lvl*.8,0);shelf.add(bot)}}shelf.position.set(-6.9,0,RZ+1);shelf.rotation.y=Math.PI/2;room.add(shelf)}
 box(1.5,2,.6,M.red,6.6,1,RZ+2,room);
+
+// ---- high-quality detail pass ----
+// sky dome with warm gradient
+{const c=document.createElement('canvas');c.width=16;c.height=256;const x=c.getContext('2d');const g=x.createLinearGradient(0,0,0,256);g.addColorStop(0,'#2b3a4a');g.addColorStop(.55,'#7a6a52');g.addColorStop(1,'#d9a45c');x.fillStyle=g;x.fillRect(0,0,16,256);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;const sky=new THREE.Mesh(new THREE.SphereGeometry(70,24,16),new THREE.MeshBasicMaterial({map:t,side:THREE.BackSide,fog:false}));scene.add(sky)}
+// distant building silhouettes
+for(let i=0;i<7;i++){const h=5+((i*37)%6);box(4.5,h,3,M.dark,-16+i*5.5,h/2,-24,street)}
+// gold bollards + planters on the forecourt
+for(let i=-3;i<4;i++){const b=new THREE.Mesh(new THREE.CylinderGeometry(.09,.11,.85,14),M.gold);b.position.set(i*2.2,.42,-4.6);b.castShadow=true;street.add(b)}
+for(const px of [-6.6,6.6]){box(1.7,.55,1.1,M.dark,px,.28,-4.4,street);const bush=new THREE.Mesh(new THREE.SphereGeometry(.62,16,12),new THREE.MeshStandardMaterial({color:0x33512c,roughness:1}));bush.position.set(px,1,-4.4);bush.castShadow=true;street.add(bush)}
+// awning over the windows + lanterns flanking the shutter
+{const awn=box(13,.12,1.5,M.red,0,4.95,FZ+1,facade);awn.rotation.x=.32}
+for(const lx of [-3.9,3.9]){box(.16,.5,.16,M.gold,lx,3.6,FZ+.62,facade);const gl=new THREE.PointLight(0xffc46b,10,7);gl.position.set(lx,3.6,FZ+1.1);facade.add(gl)}
+// service posters in the windows (canvas-painted, own artwork)
+function poster(lines,col){const c=document.createElement('canvas');c.width=512;c.height=340;const x=c.getContext('2d');x.fillStyle='#101014';x.fillRect(0,0,512,340);x.strokeStyle=col;x.lineWidth=6;x.strokeRect(14,14,484,312);x.fillStyle=col;x.textAlign='center';x.font='700 44px Georgia';lines.forEach((L,i)=>x.fillText(L,256,120+i*62));const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return new THREE.MeshBasicMaterial({map:t})}
+{const p1=new THREE.Mesh(new THREE.PlaneGeometry(2.5,1.6),poster(['HAND WASH','& DETAIL'],'#e8b62a'));p1.position.set(-5.4,1.5,FZ+1.06);facade.add(p1);const p2=new THREE.Mesh(new THREE.PlaneGeometry(2.5,1.6),poster(['CERAMIC','COATING'],'#2aa7df'));p2.position.set(5.4,1.5,FZ+1.06);facade.add(p2)}
+// polished bay floor: glossy overlay plane + back-wall sign
+{const gloss=new THREE.Mesh(new THREE.PlaneGeometry(14.6,17.6),new THREE.MeshPhysicalMaterial({color:0x3c3f45,roughness:.12,metalness:.55,transparent:true,opacity:.55}));gloss.rotation.x=-Math.PI/2;gloss.position.set(0,.035,RZ+4);room.add(gloss);
+const c=document.createElement('canvas');c.width=1400;c.height=200;const x=c.getContext('2d');x.fillStyle='#0c0b09';x.fillRect(0,0,1400,200);x.fillStyle='#e8b62a';x.font='700 92px Georgia';x.textAlign='center';x.fillText('CLEAN N EASY',700,105);x.fillStyle='#f4efe4';x.font='34px Arial';x.fillText('D R I V E   C L E A N  •  R I D E   E A S Y',700,168);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;const bw=new THREE.Mesh(new THREE.PlaneGeometry(6.8,.98),new THREE.MeshBasicMaterial({map:t}));bw.position.set(0,3.6,RZ-3.53);room.add(bw)}
+
 // ---- the car: smooth extruded profile, glossy black (own code, §11 method) ----
 const car=new THREE.Group();
 {const sh=new THREE.Shape();sh.moveTo(-2.1,.32);sh.bezierCurveTo(-2.15,.62,-1.7,.72,-1.15,.78);sh.bezierCurveTo(-.75,1.12,-.25,1.24,.35,1.22);sh.bezierCurveTo(1.05,1.2,1.55,.86,2.05,.72);sh.bezierCurveTo(2.2,.68,2.22,.45,2.1,.34);sh.lineTo(-2.1,.32);
@@ -110,6 +132,11 @@ const body=new THREE.Mesh(bodyGeo,new THREE.MeshPhysicalMaterial({color:0x0a0a0c
 const glass=new THREE.Mesh(new THREE.SphereGeometry(.78,24,16),M.glass);glass.scale.set(1.25,.42,.92);glass.position.set(.05,1.18,0);car.add(glass);
 for(const [wx,wz] of [[-1.42,.82],[-1.42,-.82],[1.42,.82],[1.42,-.82]]){const w=new THREE.Group();const tire=new THREE.Mesh(new THREE.CylinderGeometry(.36,.36,.22,28),M.dark);tire.rotation.x=Math.PI/2;w.add(tire);const hub=new THREE.Mesh(new THREE.CylinderGeometry(.19,.19,.24,20),M.gold);hub.rotation.x=Math.PI/2;w.add(hub);w.position.set(wx,.36,wz);car.add(w)}
 const hl=new THREE.Mesh(new THREE.BoxGeometry(.08,.09,.5),new THREE.MeshBasicMaterial({color:0xfff2c0}));hl.position.set(2.24,.62,0);car.add(hl)}
+for(const mx of [-.2]){const mir=box(.1,.09,.22,M.black,mx,1.05,.86,car);const mir2=box(.1,.09,.22,M.black,mx,1.05,-.86,car)}
+const tl=new THREE.Mesh(new THREE.BoxGeometry(.07,.08,.5),new THREE.MeshBasicMaterial({color:0xff3b26}));tl.position.set(-2.24,.66,0);car.add(tl);
+for(const ex of [.28,-.28]){const pipe=new THREE.Mesh(new THREE.CylinderGeometry(.055,.055,.22,12),M.gold);pipe.rotation.z=Math.PI/2;pipe.position.set(-2.22,.22,ex);car.add(pipe)}
+// foam bubbles that appear on the car inside the bay
+const foam=new THREE.Group();for(let i=0;i<130;i++){const b=new THREE.Mesh(new THREE.SphereGeometry(.03+Math.random()*.05,8,8),M.white);b.position.set((Math.random()-.5)*3.6,.75+Math.random()*.55,(Math.random()-.5)*1.7);foam.add(b)}foam.visible=false;car.add(foam);
 car.position.set(0,0,RZ+3.5);room.add(car);
 // mist / foam particles
 const pGeo=new THREE.BufferGeometry();const N=420,pos=new Float32Array(N*3);for(let i=0;i<N;i++){pos[i*3]=(Math.random()-.5)*13;pos[i*3+1]=Math.random()*4.5;pos[i*3+2]=-4-Math.random()*16}
@@ -134,9 +161,10 @@ function frame(){requestAnimationFrame(frame);cur+=(target-cur)*.055;const u=cur
  const open=smooth((u-1.72)/.3);slats.forEach((s,i)=>{s.position.y=.2+i*.4+open*(4.6-i*.06);s.scale.y=1-open*.82});
  const inside=smooth((u-2.12)/.38);renderer.toneMappingExposure=lerp(1.12,.68,inside);bayLight.intensity=inside*55;mist.material.opacity=.5*(1-inside*.6);
  car.position.x=lerp(0,0,0);car.rotation.y=smooth((u-3.1)/.8)*.12;car.position.z=(RZ+3.5)+smooth((u-4.05)/.55)*7.5;
- mist.rotation.y+=.0006;dots.forEach((d,i)=>d.classList.toggle('on',Math.round(u)===i));
+ mist.rotation.y+=.0006;foam.visible=inside>.35&&u<4.05;dots.forEach((d,i)=>d.classList.toggle('on',Math.round(u)===i));
  renderer.render(scene,camera)}
 frame();
 addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
+const io=new IntersectionObserver(e=>e.forEach(v=>v.isIntersecting&&v.target.classList.add('in')),{threshold:.25});document.querySelectorAll('.card').forEach(c=>io.observe(c));
 setTimeout(()=>document.getElementById('loader').classList.add('done'),900);
 </script></body></html>
