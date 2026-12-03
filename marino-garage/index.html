@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clean n Easy — Garage Sample · Marino System, Own Code</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Jost:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0b0a08;--cream:#f4efe4;--gold:#e8b62a}
+*{margin:0;padding:0;box-sizing:border-box}body{background:var(--ink);color:var(--cream);font-family:Jost,system-ui,sans-serif;overflow-x:hidden}
+#stage{position:fixed;inset:0;z-index:0}#stage canvas{display:block}
+header{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;justify-content:space-between;padding:20px 28px;mix-blend-mode:difference;color:#fff}
+.logo{font-family:"Bodoni Moda",serif;font-size:22px}.logo b{color:var(--gold)}
+main{position:relative;z-index:5}
+section{min-height:160vh;display:flex;align-items:center;padding:14vh 7vw}
+.card{max-width:560px;background:linear-gradient(160deg,rgba(18,16,12,.78),rgba(12,11,9,.5));backdrop-filter:blur(12px);border:1px solid rgba(232,182,42,.35);box-shadow:0 30px 80px rgba(0,0,0,.55);padding:38px 40px;border-radius:6px;opacity:0;transform:translateY(44px);transition:opacity .9s,transform .9s cubic-bezier(.2,.7,.2,1)}
+.card.in{opacity:1;transform:none}.right{margin-left:auto}
+.kicker{font-size:12px;letter-spacing:.34em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
+h1{font-family:"Bodoni Moda",serif;font-weight:600;line-height:.98;font-size:clamp(54px,10vw,124px)}h1 em{color:var(--gold)}
+h2{font-family:"Bodoni Moda",serif;font-weight:600;line-height:1;font-size:clamp(38px,6vw,72px);margin-bottom:16px}
+p{font-size:17px;line-height:1.65;font-weight:300}
+.btn{display:inline-block;margin-top:22px;background:var(--gold);color:#141005;padding:15px 26px;text-decoration:none;letter-spacing:.18em;text-transform:uppercase;font-size:13px;font-weight:600}
+#loader{position:fixed;inset:0;z-index:50;background:var(--ink);display:flex;flex-direction:column;gap:12px;align-items:center;justify-content:center;transition:transform 1s cubic-bezier(.7,0,.2,1);font-family:"Bodoni Moda",serif;font-size:40px}
+#loader.done{transform:translateY(-100%)}#loader small{font-family:Jost;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);font-size:11px}
+#prog{position:fixed;right:22px;top:50%;transform:translateY(-50%);z-index:10;display:flex;flex-direction:column;gap:10px}
+#prog i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.3)}#prog i.on{background:var(--gold)}
+@media(max-width:640px){section{padding:12vh 5vw}.card{padding:26px 22px}}
+</style></head><body>
+<div id="loader"><div>Clean <span style="color:var(--gold)">n</span> Easy</div><small>Sample — warming the bay</small></div>
+<div id="stage"></div>
+<header><div class="logo">CLEAN <b>N</b> EASY</div><div style="font-size:12px;letter-spacing:.25em">GARAGE SAMPLE · ROSHARON TX</div></header>
+<div id="prog"><i></i><i></i><i></i><i></i></div>
+<main>
+<section data-cue="0"><div class="card"><div class="kicker">Cue 01 — Street</div><h1>Drive Clean.<br><em>Ride Easy.</em></h1><p>Quality sample first: the street outside the garage. Scroll — the camera travels, exactly on Marino's system, in my own code.</p></div></section>
+<section data-cue="1"><div class="card right"><div class="kicker">Cue 02 — Approach</div><h2>Up to the shopfront</h2><p>Brick with real depth, stone band, glass windows with the bay glowing behind them, gold sign over a real shutter opening.</p></div></section>
+<section data-cue="2"><div class="card"><div class="kicker">Cue 03 — Threshold</div><h2>The shutter lifts</h2><p>Slat by slat, on the same scroll window Marino opens his door — and the light inside changes as you cross.</p></div></section>
+<section data-cue="3"><div class="card right"><div class="kicker">Cue 04 — Inside The Bay</div><h2>Detail like a pro</h2><p>The lift, the LED bays, the product wall — and the car under foam, mid-detail. If this quality matches, I build the full site on it.</p><a class="btn" href="https://wa.me/17133024558">WhatsApp the shop</a></div></section>
+</main>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
+import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
+import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js';
+import {ShaderPass} from 'three/addons/postprocessing/ShaderPass.js';
+import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
+import {RectAreaLightUniformsLib} from 'three/addons/lights/RectAreaLightUniformsLib.js';
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),lerp=(a,b,t)=>a+(b-a)*t,smooth=t=>{t=clamp(t,0,1);return t*t*(3-2*t)};
+const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(innerWidth,innerHeight);
+renderer.toneMapping=THREE.AgXToneMapping;renderer.toneMappingExposure=1.1;renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+document.getElementById('stage').appendChild(renderer.domElement);
+const scene=new THREE.Scene();scene.fog=new THREE.Fog(0x14120e,30,72);
+const pmrem=new THREE.PMREMGenerator(renderer);scene.environment=pmrem.fromScene(new RoomEnvironment(),.04).texture;
+RectAreaLightUniformsLib.init();
+const camera=new THREE.PerspectiveCamera(42,innerWidth/innerHeight,.1,160);
+// ---------- PBR texture factory: height -> diffuse + normal + roughness (own code) ----------
+function pbr(size,paint,rx=1,ry=1,roughBase=.85){
+ const hc=document.createElement('canvas');hc.width=hc.height=size;const hx=hc.getContext('2d');paint(hx,size);
+ const src=hx.getImageData(0,0,size,size).data,hgt=new Float32Array(size*size);
+ for(let i=0;i<size*size;i++)hgt[i]=(src[i*4]+src[i*4+1]+src[i*4+2])/765;
+ const nc=document.createElement('canvas');nc.width=nc.height=size;const nx=nc.getContext('2d');const nimg=nx.createImageData(size,size);const str=2.2;
+ for(let y=0;y<size;y++)for(let x=0;x<size;x++){const xm=(x-1+size)%size,xp=(x+1)%size,ym=(y-1+size)%size,yp=(y+1)%size;
+  const dx=(hgt[y*size+xp]-hgt[y*size+xm])*str,dy=(hgt[yp*size+x]-hgt[ym*size+x])*str;const inv=1/Math.hypot(dx,dy,1);const o=(y*size+x)*4;
+  nimg.data[o]=(-dx*inv*.5+.5)*255;nimg.data[o+1]=(dy*inv*.5+.5)*255;nimg.data[o+2]=(inv*.5+.5)*255;nimg.data[o+3]=255}
+ nx.putImageData(nimg,0,0);
+ const rc=document.createElement('canvas');rc.width=rc.height=size;const rx2=rc.getContext('2d');rx2.fillStyle=`rgb(${roughBase*255|0},0,0)`.replace(/rgb\((\d+),0,0\)/,'rgb($1,$1,$1)');rx2.fillRect(0,0,size,size);
+ const mk=c=>{const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(rx,ry);return t};
+ const map=mk(hc);map.colorSpace=THREE.SRGBColorSpace;map.anisotropy=8;
+ return {map,normalMap:mk(nc),roughnessMap:mk(rc)};
+}
+const brick=pbr(512,(x,s)=>{x.fillStyle='#4a3d31';x.fillRect(0,0,s,s);for(let r=0;r<16;r++)for(let c=0;c<4;c++){const v=52+Math.random()*26;x.fillStyle=`rgb(${v+38},${v+8},${v-8})`;x.fillRect(c*128+(r%2)*64+3,r*32+3,122,26);for(let i=0;i<260;i++){x.fillStyle=`rgba(0,0,0,${Math.random()*.16})`;x.fillRect(Math.random()*s,Math.random()*s,2,2)}}},7,2.4,.94);
+const stone=pbr(512,(x,s)=>{x.fillStyle='#6d675e';x.fillRect(0,0,s,s);for(let r=0;r<4;r++)for(let c=0;c<2;c++){const v=96+Math.random()*22;x.fillStyle=`rgb(${v},${v-4},${v-12})`;x.fillRect(c*256+4,r*128+4,248,120)}for(let i=0;i<5000;i++){x.fillStyle=`rgba(255,255,255,${Math.random()*.05})`;x.fillRect(Math.random()*s,Math.random()*s,2,2)}},6,1,.8);
+const conc=pbr(512,(x,s)=>{x.fillStyle='#83807a';x.fillRect(0,0,s,s);for(let i=0;i<14000;i++){const v=Math.random()>.5?255:0;x.fillStyle=`rgba(${v},${v},${v},${Math.random()*.07})`;x.fillRect(Math.random()*s,Math.random()*s,2,2)}x.strokeStyle='rgba(40,40,40,.5)';for(let i=0;i<=2;i++){x.beginPath();x.moveTo(i*256,0);x.lineTo(i*256,s);x.stroke();x.beginPath();x.moveTo(0,i*256);x.lineTo(s,i*256);x.stroke()}},9,9,.38);
+const asphalt=pbr(512,(x,s)=>{x.fillStyle='#232326';x.fillRect(0,0,s,s);for(let i=0;i<16000;i++){const v=120+Math.random()*120|0;x.fillStyle=`rgba(${v},${v},${v},${Math.random()*.12})`;x.fillRect(Math.random()*s,Math.random()*s,1.6,1.6)}},5,22,.97);
+const shutterTex=pbr(256,(x,s)=>{x.fillStyle='#8a8d90';x.fillRect(0,0,s,s);for(let r=0;r<8;r++){const g=x.createLinearGradient(0,r*32,0,r*32+32);g.addColorStop(0,'#a9adb2');g.addColorStop(.5,'#7e8287');g.addColorStop(1,'#5d6064');x.fillStyle=g;x.fillRect(0,r*32,s,32)}},3,.9,.42);
+const std=(o)=>new THREE.MeshStandardMaterial(o);
+const M={brick:std({...brick,roughness:1}),stone:std({...stone,roughness:1}),conc:std({...conc,roughness:1,metalness:.12,envMapIntensity:.9}),road:std({...asphalt,roughness:1}),dark:std({color:0x232120,roughness:.85}),black:std({color:0x0e0e10,roughness:.4,metalness:.3}),gold:new THREE.MeshPhysicalMaterial({color:0xe8b62a,roughness:.25,metalness:1}),shutter:std({...shutterTex,roughness:1,metalness:.75})};
+function box(w,h,d,m,x=0,y=0,z=0,parent=scene){const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;parent.add(o);return o}
+// sky dome + glow
+{const c=document.createElement('canvas');c.width=16;c.height=256;const x=c.getContext('2d');const g=x.createLinearGradient(0,0,0,256);g.addColorStop(0,'#26313f');g.addColorStop(.55,'#77684f');g.addColorStop(1,'#e0aa5e');x.fillStyle=g;x.fillRect(0,0,16,256);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;scene.add(new THREE.Mesh(new THREE.SphereGeometry(85,32,16),new THREE.MeshBasicMaterial({map:t,side:THREE.BackSide,fog:false})))}
+const street=new THREE.Group(),facade=new THREE.Group(),room=new THREE.Group();scene.add(street,facade,room);
+const road=new THREE.Mesh(new THREE.PlaneGeometry(34,95),M.road);road.rotation.x=-Math.PI/2;road.position.set(0,0,15);road.receiveShadow=true;street.add(road);
+// centre line dashes
+for(let i=0;i<10;i++){const d=new THREE.Mesh(new THREE.PlaneGeometry(.22,2.6),new THREE.MeshBasicMaterial({color:0xd8c98a}));d.rotation.x=-Math.PI/2;d.position.set(-5.4,.012,26-i*5);street.add(d)}
+const walk=new THREE.Mesh(new THREE.PlaneGeometry(34,7.5),M.conc);walk.rotation.x=-Math.PI/2;walk.position.set(0,.03,-5.6);walk.receiveShadow=true;street.add(walk);
+for(let i=-2;i<3;i++){const lamp=new THREE.Group();const pole=new THREE.Mesh(new THREE.CylinderGeometry(.06,.08,4.8,10),M.dark);pole.position.y=2.4;pole.castShadow=true;lamp.add(pole);box(.26,.12,.7,M.gold,0,4.8,.25,lamp);const pl=new THREE.PointLight(0xffd98a,16,12);pl.position.y=4.6;lamp.add(pl);lamp.position.set(i*6.6,0,-2.2);street.add(lamp);
+ const tree=new THREE.Group();const tr=new THREE.Mesh(new THREE.CylinderGeometry(.1,.15,1.6,8),M.dark);tr.position.y=.8;tree.add(tr);const cr=new THREE.Mesh(new THREE.SphereGeometry(1.15,20,16),std({color:0x2e4a26,roughness:1}));cr.position.y=2.5;cr.castShadow=true;tree.add(cr);tree.position.set(i*6.6+3.2,0,-8.8);street.add(tree)}
+for(let i=0;i<7;i++){const h=5+((i*37)%7);box(4.6,h,3,M.dark,-17+i*5.6,h/2,-25,street)}
+for(let i=-3;i<4;i++){const b=new THREE.Mesh(new THREE.CylinderGeometry(.09,.11,.85,14),M.gold);b.position.set(i*2.3,.43,-4.3);b.castShadow=true;street.add(b)}
+// facade around a REAL shutter void
+const FZ=-10,W=16,H=6.4,vW=6.6,vH=4.5,side=(W-vW)/2;
+box(side,H,1.1,M.brick,-(vW/2+side/2),H/2,FZ,facade);box(side,H,1.1,M.brick,vW/2+side/2,H/2,FZ,facade);
+box(vW,H-vH,1.1,M.stone,0,vH+(H-vH)/2,FZ,facade);box(W,.4,1.4,M.dark,0,H+.2,FZ,facade);
+box(.3,vH,.6,M.gold,-vW/2-.12,vH/2,FZ+.25,facade);box(.3,vH,.6,M.gold,vW/2+.12,vH/2,FZ+.25,facade);
+box(vW+.6,.22,.5,M.dark,0,0.1,FZ+.4,facade); // threshold
+// windows with mullions + warm interior glow
+for(const wx of [-5.6,5.6]){const glow=new THREE.Mesh(new THREE.PlaneGeometry(2.7,1.8),new THREE.MeshBasicMaterial({color:0xffca7a}));glow.position.set(wx,1.55,FZ+.57);facade.add(glow);
+ const glass=new THREE.Mesh(new THREE.PlaneGeometry(2.7,1.8),new THREE.MeshPhysicalMaterial({color:0xbfe0ee,roughness:.05,metalness:0,transparent:true,opacity:.28}));glass.position.set(wx,1.55,FZ+.62);facade.add(glass);
+ box(2.85,.09,.08,M.dark,wx,2.48,FZ+.64,facade);box(2.85,.09,.08,M.dark,wx,.62,FZ+.64,facade);box(.09,1.9,.08,M.dark,wx,1.55,FZ+.64,facade)}
+// sign board + emissive gold lettering
+box(10.2,1.3,.24,M.black,0,5.5,FZ+.7,facade);
+{const c=document.createElement('canvas');c.width=2048;c.height=256;const x=c.getContext('2d');x.fillStyle='#0e0e10';x.fillRect(0,0,2048,256);x.shadowColor='#e8b62a';x.shadowBlur=26;x.fillStyle='#f2c33d';x.font='700 118px Georgia';x.textAlign='center';x.fillText('♛  CLEAN N EASY',1024,142);x.shadowBlur=0;x.fillStyle='#f4efe4';x.font='42px Arial';x.fillText('L U X U R Y   D E T A I L   S H O P',1024,215);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;const sg=new THREE.Mesh(new THREE.PlaneGeometry(10,1.24),new THREE.MeshBasicMaterial({map:t}));sg.position.set(0,5.5,FZ+.84);facade.add(sg)}
+for(const lx of [-4.1,4.1]){box(.16,.52,.16,M.gold,lx,3.7,FZ+.66,facade);const gl=new THREE.PointLight(0xffc46b,11,7.5);gl.position.set(lx,3.7,FZ+1.2);facade.add(gl)}
+// roller shutter slats (stack up as they open)
+const shutter=new THREE.Group();facade.add(shutter);const slats=[];
+for(let i=0;i<12;i++){const s=box(vW,.375,.13,M.shutter,0,.19+i*.375,0,shutter);slats.push(s)}shutter.position.set(0,0,FZ+.32);
+// room — detailing bay
+const RZ=-19.5;
+const floor=new THREE.Mesh(new THREE.PlaneGeometry(W,19),M.conc);floor.rotation.x=-Math.PI/2;floor.position.set(0,.02,RZ+4.5);floor.receiveShadow=true;room.add(floor);
+box(W,6.4,.4,M.brick,0,3.2,RZ-5,room);box(.4,6.4,19,M.dark,-W/2,3.2,RZ+4.5,room);box(.4,6.4,19,M.dark,W/2,3.2,RZ+4.5,room);box(W,.4,19,M.dark,0,6.4,RZ+4.5,room);
+// ceiling LED panels as RectAreaLights (soft, premium bay light)
+for(let i=0;i<3;i++){const r=new THREE.RectAreaLight(0xd8ecff,4.2,5.4,1.4);r.position.set(0,6.2,RZ-1+i*4.4);r.lookAt(0,0,RZ-1+i*4.4);room.add(r);box(5.4,.06,1.4,new THREE.MeshBasicMaterial({color:0xeaf7ff}),0,6.28,RZ-1+i*4.4,room)}
+// back wall sign
+{const c=document.createElement('canvas');c.width=1400;c.height=200;const x=c.getContext('2d');x.fillStyle='#0c0b09';x.fillRect(0,0,1400,200);x.fillStyle='#e8b62a';x.font='700 92px Georgia';x.textAlign='center';x.fillText('CLEAN N EASY',700,105);x.fillStyle='#f4efe4';x.font='34px Arial';x.fillText('D R I V E   C L E A N  •  R I D E   E A S Y',700,168);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;const bw=new THREE.Mesh(new THREE.PlaneGeometry(7,1),new THREE.MeshBasicMaterial({map:t}));bw.position.set(0,3.8,RZ-4.78);room.add(bw)}
+// 2-post lift
+for(const lx of [-2.6,2.6]){box(.42,3.4,.42,M.gold,lx,1.7,RZ+3.5,room);box(.5,.3,1.6,M.gold,lx,3.35,RZ+3.5,room);box(1.5,.09,.3,M.dark,lx*.62,.5,RZ+3.5,room)}
+// product wall + cabinets + tire stacks
+{const shelf=new THREE.Group();for(let lvl=0;lvl<3;lvl++){box(2.8,.07,.5,M.dark,0,.6+lvl*.85,0,shelf);for(let b=0;b<5;b++){const bot=new THREE.Mesh(new THREE.CylinderGeometry(.09,.09,.36,12),[M.gold,std({color:0xf2eee2,roughness:.5}),std({color:0x2aa7df,roughness:.4})][b%3]);bot.position.set(-1.1+b*.55,.88+lvl*.85,0);bot.castShadow=true;shelf.add(bot)}}shelf.position.set(-7.6,0,RZ+2);shelf.rotation.y=Math.PI/2;room.add(shelf)}
+box(1.6,2.1,.6,std({color:0x7e1d16,roughness:.55}),7.3,1.05,RZ+2,room);
+for(const sx of [-6,6]){const st=new THREE.Group();for(let i=0;i<4;i++){const tire=new THREE.Mesh(new THREE.TorusGeometry(.44,.18,14,30),M.dark);tire.rotation.x=Math.PI/2;tire.position.y=.2+i*.36;tire.castShadow=true;st.add(tire)}st.position.set(sx,0,RZ-1);room.add(st)}
+// hose reel
+{const reel=new THREE.Mesh(new THREE.TorusGeometry(.4,.09,10,24),std({color:0x2aa7df,roughness:.5}));reel.position.set(7.75,2.6,RZ+5);reel.rotation.y=Math.PI/2;room.add(reel)}
+// ---------- the car: measured proportions, smooth spline profile ----------
+const car=new THREE.Group();
+{const sh=new THREE.Shape();sh.moveTo(-2.18,.30);sh.bezierCurveTo(-2.26,.58,-1.95,.70,-1.45,.76);sh.bezierCurveTo(-1.05,1.14,-.45,1.30,.28,1.28);sh.bezierCurveTo(.95,1.26,1.45,.94,2.02,.76);sh.bezierCurveTo(2.28,.70,2.30,.44,2.16,.32);sh.quadraticCurveTo(0,.22,-2.18,.30);
+const g=new THREE.ExtrudeGeometry(sh,{depth:1.5,bevelEnabled:true,bevelThickness:.16,bevelSize:.15,bevelSegments:5,steps:2,curveSegments:24});g.translate(0,0,-.75);
+const body=new THREE.Mesh(g,new THREE.MeshPhysicalMaterial({color:0x0a0a0d,roughness:.14,metalness:.4,clearcoat:1,clearcoatRoughness:.05,envMapIntensity:1.3}));body.castShadow=true;car.add(body);
+const glassM=new THREE.MeshPhysicalMaterial({color:0x8fb8c9,roughness:.04,metalness:.1,transparent:true,opacity:.55});
+const cab=new THREE.Mesh(new THREE.SphereGeometry(.8,28,18),glassM);cab.scale.set(1.3,.44,.94);cab.position.set(-.05,1.22,0);car.add(cab);
+box(.06,.07,.46,new THREE.MeshBasicMaterial({color:0xfff3c4}),2.3,.62,.38,car);box(.06,.07,.46,new THREE.MeshBasicMaterial({color:0xfff3c4}),2.3,.62,-.38,car);
+box(.05,.08,.5,new THREE.MeshBasicMaterial({color:0xff3524}),-2.32,.68,0,car);
+box(.7,.1,.06,M.black,-.1,1.02,.92,car);box(.7,.1,.06,M.black,-.1,1.02,-.92,car); // door shut-line hints via side skirts below
+box(2.9,.09,.05,M.gold,0,.3,.93,car);box(2.9,.09,.05,M.gold,0,.3,-.93,car);
+for(const mx of [.86,-.86]){box(.09,.08,.2,M.black,.95,1.06,mx,car)}
+const rimC=document.createElement('canvas');rimC.width=rimC.height=128;const rx=rimC.getContext('2d');rx.fillStyle='#191919';rx.fillRect(0,0,128,128);rx.strokeStyle='#e8b62a';rx.lineWidth=7;for(let i=0;i<5;i++){rx.beginPath();rx.moveTo(64,64);const a=i/5*Math.PI*2;rx.lineTo(64+Math.cos(a)*52,64+Math.sin(a)*52);rx.stroke()}rx.beginPath();rx.arc(64,64,15,0,7);rx.fillStyle='#e8b62a';rx.fill();
+const rimT=new THREE.CanvasTexture(rimC);
+for(const [wx,wz] of [[-1.48,.84],[-1.48,-.84],[1.48,.84],[1.48,-.84]]){const w=new THREE.Group();const tire=new THREE.Mesh(new THREE.CylinderGeometry(.37,.37,.24,32),std({color:0x131315,roughness:.92}));tire.rotation.x=Math.PI/2;tire.castShadow=true;w.add(tire);const rim=new THREE.Mesh(new THREE.CircleGeometry(.21,24),new THREE.MeshBasicMaterial({map:rimT}));rim.position.z=wz>0?.13:-.13;if(wz<0)rim.rotation.y=Math.PI;w.add(rim);w.position.set(wx,.37,wz);car.add(w)}
+for(const ex of [.3,-.3]){const pipe=new THREE.Mesh(new THREE.CylinderGeometry(.055,.055,.24,14),M.gold);pipe.rotation.z=Math.PI/2;pipe.position.set(-2.3,.22,ex);car.add(pipe)}}
+car.position.set(0,0,RZ+3.5);room.add(car);
+// foam on the car inside the bay
+const foam=new THREE.Group();for(let i=0;i<170;i++){const b=new THREE.Mesh(new THREE.SphereGeometry(.03+Math.random()*.055,8,8),std({color:0xffffff,roughness:.35}));b.position.set((Math.random()-.5)*3.8,.8+Math.random()*.55,(Math.random()-.5)*1.8);foam.add(b)}foam.visible=false;car.add(foam);
+// mist particles
+const pg=new THREE.BufferGeometry();const N=380,pos=new Float32Array(N*3);for(let i=0;i<N;i++){pos[i*3]=(Math.random()-.5)*14;pos[i*3+1]=Math.random()*5;pos[i*3+2]=-3-Math.random()*17}
+pg.setAttribute('position',new THREE.BufferAttribute(pos,3));const mist=new THREE.Points(pg,new THREE.PointsMaterial({color:0xbfe6ff,size:.07,transparent:true,opacity:.45}));scene.add(mist);
+scene.add(new THREE.AmbientLight(0xffe9c0,.32));const sun=new THREE.DirectionalLight(0xffe2ae,2.6);sun.position.set(8,12,10);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.camera.left=-16;sun.shadow.camera.right=16;sun.shadow.camera.top=16;sun.shadow.camera.bottom=-16;scene.add(sun);
+const bayGlow=new THREE.PointLight(0xd8ecff,0,20);bayGlow.position.set(0,4.8,RZ+3);scene.add(bayGlow);
+// ---------- post: bloom + film grade (vignette/grain/tilt band) ----------
+const composer=new EffectComposer(renderer);composer.addPass(new RenderPass(scene,camera));
+const bloom=new UnrealBloomPass(new THREE.Vector2(innerWidth,innerHeight),.32,0.7,0.86);composer.addPass(bloom);
+const GradeShader={uniforms:{tDiffuse:{value:null},uTime:{value:0}},vertexShader:`varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,fragmentShader:`uniform sampler2D tDiffuse;uniform float uTime;varying vec2 vUv;float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}void main(){vec4 c=texture2D(tDiffuse,vUv);float d=distance(vUv,vec2(.5));c.rgb*=smoothstep(.95,.42,d*.9);c.rgb+=(h(vUv*vec2(1920.,1080.)+uTime)-.5)*.035;gl_FragColor=c;}`};
+const grade=new ShaderPass(GradeShader);composer.addPass(grade);composer.addPass(new OutputPass());
+// ---------- scroll: cues + monotone cubic camera tracks (Marino §7, own implementation) ----------
+const sections=[...document.querySelectorAll('section[data-cue]')];const dots=[...document.querySelectorAll('#prog i')];
+let target=0,cur=0;
+function calc(){const y=scrollY;let u=0;sections.forEach((s,i)=>{const p=clamp(-s.getBoundingClientRect().top/Math.max(1,s.offsetHeight),0,1);if(y+innerHeight*.5>=s.offsetTop)u=i+p});target=clamp(u,0,3)}
+addEventListener('scroll',calc,{passive:true});calc();
+function mono(keys,u){ // Fritsch–Carlson monotone cubic, per component
+ const n=keys.length-1,i=clamp(Math.floor(u),0,n-1),t=u-i,a=keys[i],b=keys[i+1];
+ return a.map((_,k)=>{const y0=keys[Math.max(0,i-1)][k],y1=a[k],y2=b[k],y3=keys[Math.min(n,i+2)][k];
+  let m1=(y2-y0)/2,m2=(y3-y1)/2;const d=y2-y1;if(d===0){m1=0;m2=0}else{const lim=3*Math.abs(d);m1=clamp(m1,-lim,lim);m2=clamp(m2,-lim,lim)}
+  const t2=t*t,t3=t2*t;return (2*t3-3*t2+1)*y1+(t3-2*t2+t)*m1+(-2*t3+3*t2)*y2+(t3-t2)*m2})}
+const L=[[0,2.3,18, 0,2.6,-10,42],[0,2.0,6.5, 0,2.3,-10,40],[0,1.75,-3.2, 0,1.9,-11,38],[0,1.65,-12.6, 0,1.15,-16,40]];
+const P=[[0,2.7,22, 0,2.6,-10,55],[0,2.3,9, 0,2.3,-10,52],[0,2.0,-1.4, 0,1.9,-11,50],[0,1.95,-11.9, 0,1.15,-16,52]];
+const cv=new THREE.Vector3(),tv=new THREE.Vector3();
+function frame(t){requestAnimationFrame(frame);cur+=(target-cur)*.055;const u=cur;
+ const k=mono(innerWidth/innerHeight<.9?P:L,u);cv.set(k[0],k[1],k[2]);tv.set(k[3],k[4],k[5]);camera.position.copy(cv);camera.lookAt(tv);camera.fov=k[6];camera.updateProjectionMatrix();
+ const open=smooth((u-1.72)/.28);slats.forEach((s,i)=>{s.position.y=.19+i*.375+open*(4.9-i*.07);s.scale.y=1-open*.84});
+ const inside=smooth((u-2.1)/.4);renderer.toneMappingExposure=lerp(1.1,.72,inside);bayGlow.intensity=inside*60;bloom.strength=.32+inside*.12;
+ foam.visible=inside>.3;mist.material.opacity=.45*(1-inside*.55);mist.rotation.y+=.0006;
+ grade.uniforms.uTime.value=t*.001;dots.forEach((d,i)=>d.classList.toggle('on',Math.round(u)===i));
+ composer.render()}
+requestAnimationFrame(frame);
+addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);composer.setSize(innerWidth,innerHeight)});
+const io=new IntersectionObserver(e=>e.forEach(v=>v.isIntersecting&&v.target.classList.add('in')),{threshold:.25});document.querySelectorAll('.card').forEach(c=>io.observe(c));
+setTimeout(()=>document.getElementById('loader').classList.add('done'),900);
+</script></body></html>
